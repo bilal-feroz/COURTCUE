@@ -59,11 +59,20 @@ def _keyword_hits(entry: TermEntry, window: set[str]) -> int:
     return hits
 
 
-def choose_sense(candidates: list[TermEntry], window: set[str], session_domain: str) -> SenseChoice:
+def choose_sense(
+    candidates: list[TermEntry], current: set[str], window: set[str], session_domain: str
+) -> SenseChoice:
+    """`current` is the utterance being processed; `window` is recent history.
+
+    Words in the same sentence are far stronger evidence than words from a
+    minute ago, so they weigh roughly five times as much.
+    """
     scored: list[tuple[float, int, TermEntry]] = []
     for entry in candidates:
-        hits = _keyword_hits(entry, window)
-        score = 1.0 + 0.5 * min(hits, 3)
+        near = _keyword_hits(entry, current)
+        far = max(0, _keyword_hits(entry, window | current) - near)
+        hits = near + far
+        score = 1.0 + 0.8 * min(near, 3) + 0.15 * min(far, 3)
         if entry.domain == session_domain:
             score += 0.4
         if entry.origin == TermSource.SESSION_GLOSSARY:
