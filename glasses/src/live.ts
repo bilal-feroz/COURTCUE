@@ -18,7 +18,7 @@ export class LiveClient {
   private retry: number | null = null
   private pinger: number | null = null
   private lastPong = 0
-  private queue: Uint8Array[] = []
+  private queue: Uint8Array<ArrayBuffer>[] = []
   private closedByUs = false
   connection: Connection = 'connecting'
 
@@ -112,7 +112,7 @@ export class LiveClient {
   }
 
   /** PCM frame with a leading speaker-role byte (0 unknown, 1 self, 2 other). */
-  sendAudio(frame: Uint8Array): void {
+  sendAudio(frame: Uint8Array<ArrayBuffer>): void {
     if (this.ws?.readyState === WebSocket.OPEN) {
       this.ws.send(frame)
       return

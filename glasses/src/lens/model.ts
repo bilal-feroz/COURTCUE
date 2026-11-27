@@ -7,7 +7,7 @@
 
 import type { AppState } from '../state'
 import type { Cue, DetailView } from '../types'
-import { fitLines, oneLine, renderable, spread } from './text'
+import { fitLines, oneLine, renderable } from './text'
 import type { TileOptions } from './script'
 
 export type Bright = 0 | 1 | 2 | 3 | 4
