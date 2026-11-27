@@ -71,6 +71,9 @@ class GlossaryTerm(Base):
     aliases: Mapped[list[str]] = mapped_column(JSON, default=list)
     # Words that, when heard nearby, indicate this sense of an ambiguous term.
     context_keywords: Mapped[list[str]] = mapped_column(JSON, default=list)
+    # Set for ordinary words with a technical sense ("plant", "consideration"):
+    # they only surface when a context keyword is heard nearby.
+    requires_context: Mapped[bool] = mapped_column(Boolean, default=False)
     verification: Mapped[str] = mapped_column(String(24), default="unverified")  # verified|unverified|needs_review
     source: Mapped[str] = mapped_column(String(200), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
