@@ -62,7 +62,7 @@ export class Companion {
     }
   }
 
-  private go(screen: Screen) {
+  go(screen: Screen) {
     this.screen = screen
     this.draw()
   }

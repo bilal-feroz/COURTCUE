@@ -5,7 +5,9 @@
 
 import { waitForEvenAppBridge, type EvenAppBridge } from '@evenrealities/even_hub_sdk'
 import './phone/styles.css'
+import { post } from './api'
 import { apiBase } from './config'
+import type { Mode } from './types'
 import { Controller } from './controller'
 import { loadScriptFonts } from './lens/script'
 import { Companion } from './phone/app'
@@ -28,10 +30,25 @@ async function boot() {
   const ctl = new Controller(store, bridge)
   // Put something on the lens immediately: never a black screen.
   ctl.render()
-  const restored = await Controller.restoreSessionId(bridge)
+  const params = new URLSearchParams(window.location.search)
+  let sessionId = Number(params.get('session')) || (await Controller.restoreSessionId(bridge))
+  // Repeatable demo links, e.g. ?sample=medical&demo=script. Only demo modes
+  // can be started from a URL; the microphone always needs a deliberate tap.
+  const sample = params.get('sample')
+  if (sample && ['medical', 'legal', 'conference'].includes(sample)) {
+    try {
+      sessionId = (await post<{ id: number }>(`/api/sessions/quickstart/${sample}`)).id
+    } catch (e) {
+      console.error('quickstart failed', e)
+    }
+  }
   const app = new Companion(ctl)
-  await app.mount(restored)
+  await app.mount(sessionId || null)
+  const demo = DEMO_PARAMS[params.get('demo') ?? '']
+  if (demo && sessionId && (await ctl.startWhenReady(demo))) app.go('live')
   ;(window as unknown as { courtcue: unknown }).courtcue = { store, ctl }
 }
+
+const DEMO_PARAMS: Record<string, Mode> = { script: 'demo_script', audio: 'demo_audio', typed: 'typed' }
 
 void boot()

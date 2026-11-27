@@ -114,6 +114,21 @@ export class Controller {
     this.client.start(mode)
   }
 
+  /** Start once the socket is open and the server reports the session ready. */
+  async startWhenReady(mode: Mode, timeoutMs = 10000): Promise<boolean> {
+    const until = Date.now() + timeoutMs
+    while (Date.now() < until) {
+      const s = this.store.state
+      if (s.conn === 'open' && s.session?.status === 'ready') {
+        await this.start(mode)
+        return true
+      }
+      if (s.session && s.session.status !== 'ready') return false
+      await new Promise(r => setTimeout(r, 200))
+    }
+    return false
+  }
+
   private async ensureMic(): Promise<boolean> {
     if (!this.mic) {
       this.store.update({ micError: 'No glasses connected: open COURTCUE from the Even app or the simulator.' })
