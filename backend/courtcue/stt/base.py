@@ -25,6 +25,9 @@ class RecognisedSegment:
     language: str = "en"
     words: list[tuple[str, float]] = field(default_factory=list)  # (word, probability)
     speaker_role: str = "unknown"
+    # Interim results cover speech still in progress; they may be revised by
+    # the final result and are only used for exact glossary hits.
+    is_final: bool = True
 
 
 SegmentCallback = Callable[[RecognisedSegment], Awaitable[None]]

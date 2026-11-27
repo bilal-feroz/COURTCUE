@@ -124,6 +124,15 @@ class EnergySegmenter:
         last_voiced = max(i for i, v in enumerate(voiced) if v) + 1
         return Segment(np.concatenate(hops), start_hop / 50, (start_hop + end) / 50, role, last_voiced / 50)
 
+    def snapshot(self, min_voiced_s: float = 1.2) -> Segment | None:
+        """A copy of the utterance in progress, for an interim recognition pass."""
+        if not self._in_speech or sum(self._voiced) < int(min_voiced_s * 50):
+            return None
+        last_voiced = max(i for i, v in enumerate(self._voiced) if v) + 1
+        role = max(set(self._roles), key=self._roles.count)
+        start = self._seg_start_hop
+        return Segment(np.concatenate(self._hops), start / 50, (start + len(self._hops)) / 50, role, last_voiced / 50)
+
     def flush(self) -> Segment | None:
         if not self._in_speech or not self._hops:
             return None
