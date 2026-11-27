@@ -1,0 +1,20 @@
+{
+  "package_id": "com.courtcue.interpreter",
+  "edition": "202601",
+  "name": "COURTCUE",
+  "version": "0.1.0",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "g2-microphone",
+      "desc": "Listens during a session you start, to spot specialised terms and show their meaning. Pause or end the session to turn the microphone off. Audio is never stored."
+    },
+    {
+      "name": "network",
+      "desc": "Streams session audio to your own COURTCUE server for speech recognition and terminology lookup, and loads your glossaries.",
+      "whitelist": ["http://localhost:8787", "ws://localhost:8787"]
+    }
+  ],
+  "supported_languages": ["en"]
+}

@@ -29,3 +29,6 @@ Thumbs.db
 
 # Simulator screenshots dumped into CWD
 *.glasses.png
+
+# Glasses packing output
+glasses/build/

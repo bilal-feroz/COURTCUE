@@ -1,0 +1,27 @@
+{
+  "name": "courtcue-glasses",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "COURTCUE Even Hub plugin: G2 lens UI, microphone streaming and phone companion",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "simulate": "evenhub-simulator http://localhost:5173 --automation-port 9898",
+    "manifest": "node scripts/manifest.mjs",
+    "pack": "npm run build && node scripts/manifest.mjs && evenhub pack build/app.json dist -o courtcue.ehpk --sdk-ver 0.0.16",
+    "sim:check": "node scripts/sim-check.mjs"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "0.0.16",
+    "@fontsource/noto-sans-arabic": "5.3.0"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "0.2.0",
+    "@evenrealities/evenhub-simulator": "0.9.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  }
+}
