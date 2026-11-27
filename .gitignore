@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+*.ehpk
+
+# Local env + secrets
+.env
+.env.local
+.env.*.local
+
+# Runtime data (session DB, downloaded STT models, generated audio)
+backend/data/*.db
+backend/data/*.db-*
+backend/models/
+backend/data/demo_audio/*.wav
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Simulator screenshots dumped into CWD
+*.glasses.png
