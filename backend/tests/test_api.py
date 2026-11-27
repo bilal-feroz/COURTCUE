@@ -2,33 +2,8 @@
 
 from __future__ import annotations
 
-import pytest
+import pytest  # noqa: F401
 from fastapi.testclient import TestClient
-
-
-@pytest.fixture()
-def client(tmp_path, monkeypatch):
-    # Fresh database per test.
-    from sqlalchemy import create_engine
-    from sqlalchemy.orm import sessionmaker
-
-    from courtcue import db as dbmod
-    from courtcue.live import runtime
-
-    eng = create_engine(f"sqlite:///{tmp_path / 't.db'}", connect_args={"check_same_thread": False})
-    local = sessionmaker(bind=eng, autoflush=False, expire_on_commit=False)
-    monkeypatch.setattr(dbmod, "engine", eng)
-    monkeypatch.setattr(dbmod, "SessionLocal", local)
-    monkeypatch.setattr(runtime, "SessionLocal", local)
-    import courtcue.main as main
-
-    monkeypatch.setattr(main, "SessionLocal", local)
-    runtime._RUNTIMES.clear()
-    from courtcue.main import app
-
-    with TestClient(app) as c:
-        yield c
-    runtime._RUNTIMES.clear()
 
 
 def until(ws, kind: str, limit: int = 20) -> dict:
