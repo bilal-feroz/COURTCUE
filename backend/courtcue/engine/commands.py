@@ -75,8 +75,12 @@ CANONICAL = {
 }
 
 
+_TRAILING_FILLER = re.compile(r"(?:\s+(?:and|so|um|uh|er|okay|ok|thanks|thank you))+$")
+
+
 def _norm(text: str) -> str:
-    return " ".join(normalize_phrase(text))
+    # Recognisers often tack a filler onto the end of a short utterance.
+    return _TRAILING_FILLER.sub("", " ".join(normalize_phrase(text)))
 
 
 def parse_command(text: str, speaker_role: str = "unknown") -> Command | None:
