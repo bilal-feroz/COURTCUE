@@ -392,6 +392,14 @@ class LiveSession:
             return
         async with self._lock:
             text = seg.text
+            if not seg.is_final:
+                # Speech still in progress: early glossary cues only. Commands
+                # and unknown terms wait for the final result.
+                wake = parse_command(text, seg.speaker_role)
+                early = text[: wake.char_start] if wake and wake.via_wake_word else ("" if wake else text)
+                if early.strip():
+                    await self._process_terms(early, seg, self.now_s(), source, interim=True)
+                return
             cmd = parse_command(text, seg.speaker_role)
             term_text = text
             if cmd:
@@ -402,13 +410,15 @@ class LiveSession:
             if cmd:
                 await self.run_command(cmd.intent, None, "voice")
 
-    async def _process_terms(self, text: str, seg: RecognisedSegment, now: float, source: str) -> None:
+    async def _process_terms(
+        self, text: str, seg: RecognisedSegment, now: float, source: str, interim: bool = False
+    ) -> None:
         tokens = tokenize(text)
         word_conf = None
         if seg.words and len(seg.words) == len(tokens):
             word_conf = [p for _, p in seg.words]
         utt = Utterance(text, now, now, seg.confidence, self.meta["source_lang"], seg.speaker_role, word_conf)
-        result = self.engine.process(utt)
+        result = self.engine.process(utt, interim=interim)
         target = self.meta["target_lang"]
 
         with SessionLocal() as db:

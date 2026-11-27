@@ -44,12 +44,21 @@ class TerminologyEngine:
         # Unknown terms are noisier, so they cool down for longer.
         self.unknown_suppressor = DuplicateSuppressor(cooldown_s * 2)
         self.quiet_unknowns: list[UnknownCandidate] = []
+        self._interim_shown: set[int] = set()
 
     @property
     def glossary_size(self) -> int:
         return len(self.index)
 
-    def process(self, utt: Utterance) -> EngineResult:
+    def process(self, utt: Utterance, interim: bool = False) -> EngineResult:
+        """Process one utterance.
+
+        `interim=True` is for speech still in progress: only confident exact,
+        alias and abbreviation hits are returned (no fuzzy guesses, no unknown
+        terms, context history untouched), so an early cue is never a guess.
+        The final pass then skips those terms silently instead of counting
+        them as repeats.
+        """
         result = EngineResult()
         tokens = tokenize(utt.text)
         if not tokens:
@@ -85,6 +94,15 @@ class TerminologyEngine:
             if choice.entry.id in seen:
                 continue
             seen.add(choice.entry.id)
+            if interim:
+                if m.match_type == MatchType.FUZZY or hit.uncertain or conf < self.min_display:
+                    continue
+                if self.suppressor.allow(f"g:{choice.entry.id}", now):
+                    self._interim_shown.add(choice.entry.id)
+                    result.hits.append(hit)
+                continue
+            if choice.entry.id in self._interim_shown:
+                continue  # already on the lens from the interim pass
             if conf < self.min_display:
                 result.low_confidence.append(hit)
             elif not self.suppressor.allow(f"g:{choice.entry.id}", now):
@@ -92,6 +110,9 @@ class TerminologyEngine:
             else:
                 result.hits.append(hit)
 
+        if interim:
+            return result
+        self._interim_shown.clear()
         candidates = find_unknowns(utt.text, tokens, covered, self.domain)
         candidates.sort(key=lambda c: c.priority, reverse=True)
         shown = 0
