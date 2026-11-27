@@ -1,0 +1,44 @@
+{
+  "_note": "Fictional participants. 'role' mirrors the G2 speakerRole: other = the person being interpreted, self = the interpreter wearing the glasses. 'at' is seconds from the start of the demo.",
+  "medical": {
+    "title": "Cardiology & surgery consultation (fictional)",
+    "lines": [
+      {"at": 1.0, "role": "other", "speaker": "Dr. Haddad", "text": "Good morning, Mr. Rahman. I have reviewed your results from last week."},
+      {"at": 6.0, "role": "other", "speaker": "Dr. Haddad", "text": "The ECG confirms that you had a myocardial infarction on Tuesday."},
+      {"at": 13.0, "role": "other", "speaker": "Dr. Haddad", "text": "We are going to start you on an anticoagulant to stop new clots forming."},
+      {"at": 20.0, "role": "other", "speaker": "Dr. Haddad", "text": "Your HbA1c is also high, so your diabetes needs closer control."},
+      {"at": 27.0, "role": "other", "speaker": "Dr. Haddad", "text": "The ultrasound shows gallstones, and the surgeons recommend a laparoscopic cholecystectomy."},
+      {"at": 35.0, "role": "other", "speaker": "Dr. Haddad", "text": "Because of the anticoagulant, we will pause it before the operation."},
+      {"at": 42.0, "role": "other", "speaker": "Dr. Haddad", "text": "Your neurologist also prescribed levetiracetam following the seizure last year."},
+      {"at": 50.0, "role": "self", "speaker": "Interpreter", "text": "Court Cue, define last term."},
+      {"at": 55.0, "role": "self", "speaker": "Interpreter", "text": "Court Cue, save this term."},
+      {"at": 60.0, "role": "other", "speaker": "Dr. Haddad", "text": "Your platelets were slightly low, which we call thrombocytopenia, so we will monitor your blood counts."},
+      {"at": 68.0, "role": "other", "speaker": "Dr. Haddad", "text": "If everything goes well, discharge should be possible on Thursday and you can go home."},
+      {"at": 75.0, "role": "other", "speaker": "Dr. Haddad", "text": "Do you have any questions before we finish?"}
+    ]
+  },
+  "legal": {
+    "title": "Contract dispute hearing (fictional)",
+    "lines": [
+      {"at": 1.0, "role": "other", "speaker": "Counsel", "text": "Your Honour, the plaintiff seeks an interim injunction against the defendant."},
+      {"at": 8.0, "role": "other", "speaker": "Counsel", "text": "The defendant's affidavit admits the breach of contract in March."},
+      {"at": 15.0, "role": "other", "speaker": "Counsel", "text": "The indemnification clause is clear, and there was valid consideration for the agreement."},
+      {"at": 23.0, "role": "other", "speaker": "Counsel", "text": "The defence argues the court lacks jurisdiction because of the arbitration agreement."},
+      {"at": 31.0, "role": "other", "speaker": "Counsel", "text": "In any event, there is a prima facie case that the defendant acted in bad faith."},
+      {"at": 39.0, "role": "self", "speaker": "Interpreter", "text": "Court Cue, define last term."},
+      {"at": 44.0, "role": "other", "speaker": "Judge", "text": "I will grant an adjournment until the affidavit evidence is complete."}
+    ]
+  },
+  "conference": {
+    "title": "Grid modernisation panel, Dubai (fictional)",
+    "lines": [
+      {"at": 1.0, "role": "other", "speaker": "Panelist", "text": "We are deploying a digital twin of the entire transmission network."},
+      {"at": 8.0, "role": "other", "speaker": "Panelist", "text": "It feeds our predictive maintenance programme and the SCADA layer."},
+      {"at": 15.0, "role": "other", "speaker": "Panelist", "text": "The new solar plant adds two gigawatts, so curtailment is now our main challenge."},
+      {"at": 23.0, "role": "other", "speaker": "Panelist", "text": "A sovereign wealth fund is co-investing in green hydrogen and carbon sequestration."},
+      {"at": 31.0, "role": "other", "speaker": "Panelist", "text": "We also run large language models at the edge, using the OPC UA standard for interoperability."},
+      {"at": 39.0, "role": "self", "speaker": "Interpreter", "text": "Court Cue, define last term."},
+      {"at": 44.0, "role": "other", "speaker": "Panelist", "text": "All of this supports our net zero target for twenty fifty."}
+    ]
+  }
+}
