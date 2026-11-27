@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "courtcue.main:app", "--app-dir", "backend", "--host", "0.0.0.0", "--port", "8787"],
+      "port": 8787
+    },
+    {
+      "name": "glasses",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "glasses", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}
