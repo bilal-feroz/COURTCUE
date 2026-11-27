@@ -57,7 +57,15 @@ async def main() -> int:
 
     async def on_segment(seg: RecognisedSegment) -> None:
         wall = time.perf_counter() - stream_started
-        lag = wall - seg.end_s if args.realtime else float("nan")
+        # In --realtime mode the audio clock is paced to the wall clock, so
+        # "audio t" is when the cue would appear relative to the recording.
+        lag = audio_clock["t"] - seg.end_s if args.realtime else float("nan")
+        if not seg.is_final:
+            early = engine.process(Utterance(seg.text, seg.start_s, seg.end_s, seg.confidence), interim=True)
+            if early.hits:
+                print(f"{'':16}early lens → {', '.join(h.entry.term for h in early.hits)}"
+                      + (f"   (audio t={audio_clock['t']:.1f}s, sentence still in progress)" if args.realtime else ""))
+            return
         cmd = parse_command(seg.text, seg.speaker_role)
         res = engine.process(Utterance(seg.text, seg.start_s, seg.end_s, seg.confidence, speaker_role=seg.speaker_role))
         cues = [f"{h.entry.term}{' ?' if h.uncertain else ''}" for h in res.hits]
@@ -69,7 +77,7 @@ async def main() -> int:
         if cmd:
             print(f"{'':16}command → {cmd.intent.value}")
         if cues:
-            print(f"{'':16}lens → {', '.join(cues)}" + (f"   (lag {lag:.2f}s)" if args.realtime else ""))
+            print(f"{'':16}lens → {', '.join(cues)}" + (f"   (audio t={audio_clock['t']:.1f}s, {lag:.1f}s after the sentence ended)" if args.realtime else ""))
         if quiet:
             print(f"{'':16}suppressed repeat → {', '.join(quiet)}")
 
@@ -87,7 +95,9 @@ async def main() -> int:
             await stream.feed(data, "unknown")
             audio_clock["t"] += frame / 16000
             if args.realtime:
-                await asyncio.sleep(0.1)
+                # Pace against the start time, not per frame, so there is no drift.
+                ahead = stream_started + audio_clock["t"] - time.perf_counter()
+                await asyncio.sleep(max(0.0, ahead))
     await stream.close()
     total = time.perf_counter() - stream_started
     print(f"\n{len(rows)} utterances, processed {audio_clock['t']:.0f}s of audio in {total:.1f}s")
