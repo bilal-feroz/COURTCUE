@@ -85,4 +85,15 @@ td.ar { direction: rtl; text-align: right; font-family: "Noto Sans Arabic", "Seg
 .unknown-item { display: grid; gap: 8px; }
 .cue-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--panel-2); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; font-size: 14px; }
-@media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .grid2 { grid-template-columns: 1fr; }
+  #app { padding: 10px 10px 32px; }
+  .top { flex-direction: column; align-items: stretch; }
+  .brand span { display: none; }
+  .nav { gap: 4px; }
+  .nav button { padding: 4px 10px; font-size: 13px; }
+  .sample { grid-template-columns: 1fr; }
+  .sample .btn { justify-self: start; }
+  table { font-size: 13px; }
+  td, th { padding: 6px 5px; }
+}
