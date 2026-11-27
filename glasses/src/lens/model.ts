@@ -277,7 +277,7 @@ function idlePage(s: AppState): LensPage {
   } else if (!sess) {
     text = 'COURTCUE\nTerminology cues for interpreters\n\nChoose a session on your phone.\nIt starts only when you tap Start.'
   } else {
-    text = `READY: ${sess.name}\nGlossary: ${s.glossarySize} terms · ${sess.source_lang.toUpperCase()}-${sess.target_lang.toUpperCase()}\n\nTAP to start listening\n2×TAP to exit`
+    text = `READY: ${sess.name}\nGlossary: ${s.glossarySize} terms · ${sess.source_lang.toUpperCase()}-${sess.target_lang.toUpperCase()}\n\nTAP to start listening (microphone on)\n2×TAP to exit`
   }
   return {
     key: 'idle',

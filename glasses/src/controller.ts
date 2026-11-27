@@ -20,6 +20,7 @@ import type { Cue, Intent, Mode, ServerMsg } from './types'
 
 const MIN_DWELL_MS = 2500
 const DETAIL_TIMEOUT_MS = 20000
+const BROWSE_TIMEOUT_MS = 15000
 const SESSION_KEY = 'courtcue.session'
 
 export class Controller {
@@ -31,6 +32,7 @@ export class Controller {
   private lastShownAt = 0
   private dwellTimer: number | null = null
   private detailTimer: number | null = null
+  private browseTimer: number | null = null
   private lastStatusText = ''
   private pageListeners = new Set<(p: LensPage) => void>()
   actionIndexHint = 0
@@ -325,6 +327,21 @@ export class Controller {
       }
       s.browseIndex = next
     })
+    this.armBrowseTimeout()
+  }
+
+  /** A forgotten swipe must not leave an old card on the lens: return to live. */
+  private armBrowseTimeout(): void {
+    if (this.browseTimer !== null) clearTimeout(this.browseTimer)
+    this.browseTimer = window.setTimeout(() => {
+      this.browseTimer = null
+      if (this.store.state.view !== 'live' || this.store.state.browseIndex === null) return
+      this.store.update(s => {
+        s.browseIndex = null
+        s.shownId = s.cues[s.cues.length - 1]?.id ?? s.shownId
+        s.newSince = 0
+      })
+    }, BROWSE_TIMEOUT_MS)
   }
 
   // --- gestures -----------------------------------------------------------
