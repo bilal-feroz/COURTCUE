@@ -57,6 +57,9 @@ class Settings:
     whisper_model: str = field(default_factory=lambda: os.environ.get("COURTCUE_WHISPER_MODEL", "base.en"))
     whisper_device: str = field(default_factory=lambda: os.environ.get("COURTCUE_WHISPER_DEVICE", "cpu"))
     whisper_compute_type: str = field(default_factory=lambda: os.environ.get("COURTCUE_WHISPER_COMPUTE", "int8"))
+    # Small model for mid-sentence (interim) passes; "none" disables them.
+    whisper_interim_model: str = field(default_factory=lambda: os.environ.get("COURTCUE_WHISPER_INTERIM_MODEL", "tiny.en"))
+    whisper_threads: int = field(default_factory=lambda: int(os.environ.get("COURTCUE_WHISPER_THREADS", "4")))
     deepgram_api_key: str = field(default_factory=lambda: os.environ.get("DEEPGRAM_API_KEY", ""))
     deepgram_model: str = field(default_factory=lambda: os.environ.get("COURTCUE_DEEPGRAM_MODEL", "nova-3"))
 

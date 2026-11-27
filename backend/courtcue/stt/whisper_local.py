@@ -31,41 +31,53 @@ _HALLUCINATIONS = re.compile(
 _TRAILING_FILLER = re.compile(r"[\s,]+(?:and|so|um|uh|er)\W*$", re.IGNORECASE)
 
 _executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="whisper")
-_model = None
+# Interim passes run a small, fast model on a separate thread so they never
+# delay the accurate final pass. Set COURTCUE_WHISPER_INTERIM_MODEL=none to
+# turn them off on slow machines.
+_interim_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="whisper-interim")
+INTERIM_EVERY_S = 1.0
+INTERIM_WINDOW_S = 4.0  # only the most recent audio: interim cost stays flat
+_models: dict[str, object] = {}
 _model_error: str | None = None
 
 
-def _load_model():
-    global _model, _model_error
-    if _model is not None or _model_error is not None:
-        return _model
+def _load_model(name: str | None = None):
+    global _model_error
+    name = name or settings.whisper_model
+    if name in _models:
+        return _models[name]
+    if _model_error is not None and name == settings.whisper_model:
+        return None
     try:
         from faster_whisper import WhisperModel
 
         root = BACKEND_DIR / "models"
         root.mkdir(exist_ok=True)
-        log.info("Loading Whisper model %s (first run downloads it)…", settings.whisper_model)
-        _model = WhisperModel(
-            settings.whisper_model,
+        log.info("Loading Whisper model %s (first run downloads it)…", name)
+        _models[name] = WhisperModel(
+            name,
             device=settings.whisper_device,
             compute_type=settings.whisper_compute_type,
+            cpu_threads=settings.whisper_threads,
             download_root=str(root),
         )
     except Exception as e:  # pragma: no cover - depends on local install
-        _model_error = f"{type(e).__name__}: {e}"
-        log.error("Whisper unavailable: %s", _model_error)
-    return _model
+        if name == settings.whisper_model:
+            _model_error = f"{type(e).__name__}: {e}"
+        log.error("Whisper model %s unavailable: %s", name, e)
+        return None
+    return _models[name]
 
 
 def _transcribe(
-    pcm: np.ndarray, language: str, hotwords: str, speech_end_s: float | None = None
+    pcm: np.ndarray, language: str, hotwords: str, speech_end_s: float | None = None, model_name: str | None = None
 ) -> tuple[str, float | None, list, str]:
-    model = _load_model()
+    model = _load_model(model_name)
     if model is None:
         raise RuntimeError(_model_error or "Whisper model not loaded")
     audio = pcm.astype(np.float32) / 32768.0
     lang = None if language == "auto" else language
-    if settings.whisper_model.endswith(".en"):
+    if (model_name or settings.whisper_model).endswith(".en"):
         lang = "en"
     segments, info = model.transcribe(
         audio,
@@ -98,6 +110,11 @@ def _transcribe(
     return text, conf, words, getattr(info, "language", language) or language
 
 
+def _interim_model() -> str | None:
+    name = settings.whisper_interim_model.strip()
+    return None if name.lower() in ("", "none", "off") else name
+
+
 class WhisperLocalProvider:
     name = "whisper_local"
 
@@ -120,6 +137,8 @@ class WhisperLocalProvider:
     async def warm_up(self) -> bool:
         loop = asyncio.get_running_loop()
         model = await loop.run_in_executor(_executor, _load_model)
+        if model is not None and _interim_model():
+            await loop.run_in_executor(_interim_executor, _load_model, _interim_model())
         return model is not None
 
     async def open(self, on_segment, on_error, hotwords, language="en") -> SttStream:
@@ -135,13 +154,32 @@ class _WhisperStream:
         self._language = language
         self._seg = EnergySegmenter()
         self._pending: set[asyncio.Task] = set()
+        self._interim_task: asyncio.Task | None = None
         self._closed = False
+        self._last_interim = 0.0
 
     async def feed(self, pcm: bytes, speaker_role: str = "unknown") -> None:
         if self._closed:
             return
-        for seg in self._seg.push(pcm, speaker_role):
+        finals = self._seg.push(pcm, speaker_role)
+        for seg in finals:
             self._submit(seg)
+        # While someone is mid-sentence, re-recognise the last few seconds about
+        # once a second with the small model on its own thread, so a cue can
+        # reach the lens before the speaker finishes, without delaying finals.
+        now = asyncio.get_running_loop().time()
+        idle = self._interim_task is None or self._interim_task.done()
+        if _interim_model() and not finals and idle and now - self._last_interim >= INTERIM_EVERY_S:
+            snap = self._seg.snapshot()
+            if snap is not None:
+                self._last_interim = now
+                keep = int(INTERIM_WINDOW_S * 16000)
+                if len(snap.pcm) > keep:
+                    cut = len(snap.pcm) - keep
+                    snap.pcm = snap.pcm[cut:]
+                    snap.start_s += cut / 16000
+                    snap.speech_end_offset_s = max(0.0, snap.speech_end_offset_s - cut / 16000)
+                self._interim_task = asyncio.create_task(self._recognise(snap, final=False))
 
     async def flush(self) -> None:
         seg = self._seg.flush()
@@ -154,24 +192,26 @@ class _WhisperStream:
         await self.flush()
         self._closed = True
 
-    def _submit(self, seg: Segment) -> None:
-        task = asyncio.create_task(self._recognise(seg))
+    def _submit(self, seg: Segment, final: bool = True) -> None:
+        task = asyncio.create_task(self._recognise(seg, final))
         self._pending.add(task)
         task.add_done_callback(self._pending.discard)
 
-    async def _recognise(self, seg: Segment) -> None:
+    async def _recognise(self, seg: Segment, final: bool = True) -> None:
         loop = asyncio.get_running_loop()
+        executor, model = (_executor, None) if final else (_interim_executor, _interim_model())
         try:
             text, conf, words, lang = await loop.run_in_executor(
-                _executor, _transcribe, seg.pcm, self._language, self._hotwords, seg.speech_end_offset_s
+                executor, _transcribe, seg.pcm, self._language, self._hotwords, seg.speech_end_offset_s, model
             )
         except Exception as e:
-            await self._on_error(f"Speech recognition failed: {e}")
+            if final:
+                await self._on_error(f"Speech recognition failed: {e}")
             return
         finally:
             seg.pcm = np.zeros(0, dtype=np.int16)  # drop the audio immediately
         if not text or _HALLUCINATIONS.match(text):
             return
         await self._on_segment(
-            RecognisedSegment(text, seg.start_s, seg.end_s, conf, lang, words, seg.speaker_role)
+            RecognisedSegment(text, seg.start_s, seg.end_s, conf, lang, words, seg.speaker_role, is_final=final)
         )
