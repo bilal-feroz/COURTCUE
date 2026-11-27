@@ -99,6 +99,7 @@ class LiveSession:
         self.snippets: dict[int, str] = {}  # cue id → text, in memory only
         self.unknown_rows: dict[int, int] = {}  # cue id → UnknownTerm id
         self.demo_task: asyncio.Task | None = None
+        self._watchdog: asyncio.Task | None = None
         self._grace_task: asyncio.Task | None = None
         self._lock = asyncio.Lock()
         self._load()
@@ -226,7 +227,22 @@ class LiveSession:
             self._start_demo(self._run_script())
         elif mode == "demo_audio":
             self._start_demo(self._run_audio())
+        elif mode == "live_mic" and (self._watchdog is None or self._watchdog.done()):
+            self._watchdog = asyncio.create_task(self._watch_listening())
         await self.broadcast(self.status_msg(self._mode_message()))
+
+    async def _watch_listening(self) -> None:
+        """Tell observers when audio starts or stops actually arriving."""
+        reported = self.listening
+        try:
+            while self.status in ("live", "paused", "ready"):
+                await asyncio.sleep(1.0)
+                now = self.listening
+                if now != reported:
+                    reported = now
+                    await self.broadcast(self.status_msg("Listening" if now else "No audio arriving from the glasses"))
+        except asyncio.CancelledError:
+            pass
 
     def _mode_message(self) -> str:
         return {
@@ -278,6 +294,8 @@ class LiveSession:
     async def end(self, reason: str = "ended") -> dict:
         if self.demo_task and not self.demo_task.done():
             self.demo_task.cancel()
+        if self._watchdog and not self._watchdog.done():
+            self._watchdog.cancel()
         await self._drop_stt()
         if self.status not in ("ended", "interrupted"):
             self._set_status("interrupted" if reason == "interrupted" else "ended")

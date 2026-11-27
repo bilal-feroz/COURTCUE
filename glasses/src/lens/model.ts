@@ -85,10 +85,13 @@ export function statusLeft(s: AppState): string {
 
 /** The listening dot is lit only when audio is really flowing and accepted. */
 export function isListening(s: AppState): boolean {
-  return (
-    s.session?.status === 'live' && s.session.mode === 'live_mic' && s.conn === 'open' &&
-    s.micOn && Date.now() - s.lastAudioAt < 1500 && s.serverListening
-  )
+  // Glasses side: frames from the G2 mic in the last 1.5 s, a live socket to
+  // the server, and a server that has working speech recognition.
+  // Observer side (no glasses mic here, e.g. the desktop console): trust the
+  // server's own report, which is based on frames it actually received.
+  if (s.session?.status !== 'live' || s.session.mode !== 'live_mic' || s.conn !== 'open') return false
+  if (s.hasBridge) return s.micOn && Date.now() - s.lastAudioAt < 1500 && s.sttAvailable && !s.sttMessage
+  return s.serverListening
 }
 
 function statusRight(s: AppState): string {
