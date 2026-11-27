@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@evenrealities/even_hub_sdk": "0.0.16",
+    "@evenrealities/pretext": "0.1.4",
     "@fontsource/noto-sans-arabic": "5.3.0"
   },
   "devDependencies": {
