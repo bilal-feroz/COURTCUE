@@ -4,6 +4,8 @@
 //
 // Canvas 576 × 288, 27 px line height, one event-capturing container per
 // page, container IDs 1..n in order, every container has a zOrderIndex.
+// Inner height (height - 2 × padding) must be at least lines × 27 px, or the
+// firmware treats the text as overflowing and draws a scrollbar.
 
 import type { AppState } from '../state'
 import type { Cue, DetailView } from '../types'
@@ -104,8 +106,8 @@ function statusRight(s: AppState): string {
 
 function statusBoxes(s: AppState): TextBox[] {
   return [
-    { kind: 'text', id: 0, name: 'statusL', x: 0, y: 0, w: 392, h: 32, z: 0, pad: 4, bright: 3, content: oneLine(statusLeft(s), 380) },
-    { kind: 'text', id: 0, name: 'statusR', x: 392, y: 0, w: 184, h: 32, z: 0, pad: 4, bright: 2, content: oneLine(statusRight(s), 172) },
+    { kind: 'text', id: 0, name: 'statusL', x: 0, y: 0, w: 392, h: 32, z: 0, pad: 2, bright: 3, content: oneLine(statusLeft(s), 380) },
+    { kind: 'text', id: 0, name: 'statusR', x: 392, y: 0, w: 184, h: 32, z: 0, pad: 2, bright: 2, content: oneLine(statusRight(s), 172) },
   ]
 }
 
@@ -138,7 +140,12 @@ export function splitScripts(cue: Cue): { termLine: string; imageText: string; l
 function termText(cue: Cue): string {
   const { termLine } = splitScripts(cue)
   const marks = `${cue.uncertain ? '  ?' : ''}${cue.saved ? '  ★' : ''}`
-  return oneLine(termLine.toUpperCase(), INNER - 40) + marks
+  return oneLine(displayCase(termLine), INNER - 40) + marks
+}
+
+/** Uppercase for glanceability, but keep abbreviations like HbA1c or eGFR intact. */
+export function displayCase(term: string): string {
+  return /[a-z][A-Z]|\d/.test(term) ? term : term.toUpperCase()
 }
 
 function tagText(cue: Cue): string {
@@ -221,6 +228,12 @@ function detailBody(cue: Cue, view: DetailView, targetLang: string): string {
   const { latinEquivalent, imageText } = splitScripts(cue)
   switch (view) {
     case 'define': {
+      if (cue.kind === 'unknown') {
+        const why = cue.reason ? `${cue.reason.charAt(0).toUpperCase()}${cue.reason.slice(1)}.` : ''
+        const next = cue.saved ? 'Saved for review.' : 'Save for review?  2×TAP ▶ Save'
+        return `Not in your glossary. No reliable definition available.\n${why}\n${next}`
+      }
+      if (cue.kind === 'pending') return 'Looking up an explanation…\nIt will be marked AI · unverified.'
       const def = cue.detail || cue.definition || 'No definition available.'
       return `${def}\n${cue.source ? `Source: ${cue.source}` : ''}`
     }
@@ -290,7 +303,7 @@ function waitingPage(s: AppState): LensPage {
       ...statusBoxes(s),
       { kind: 'text', id: 0, name: 'term', x: 14, y: 42, w: 548, h: 34, z: 0, pad: 2, bright: 2, content: s.session?.name ? oneLine(s.session.name.toUpperCase(), INNER) : '' },
       { kind: 'image', id: 0, name: 'equiv', x: 276, y: 78, w: 288, h: 56, z: 0, tile: null },
-      { kind: 'text', id: 0, name: 'body', x: 14, y: 100, w: 548, h: 104, z: 0, pad: 2, bright: 2, content: fitLines(lines.join('\n'), INNER - 8, 4) },
+      { kind: 'text', id: 0, name: 'body', x: 14, y: 92, w: 548, h: 112, z: 0, pad: 2, bright: 2, content: fitLines(lines.join('\n'), INNER - 8, 4) },
       { kind: 'text', id: 0, name: 'tag', x: 14, y: 206, w: 548, h: 34, z: 0, pad: 2, bright: 1, content: `Glossary: ${s.glossarySize} terms` },
       hintBox(s, live ? 'HOLD pause   2×TAP menu' : 'HOLD resume   2×TAP menu'),
     ],
@@ -332,7 +345,7 @@ function actionsPage(s: AppState): LensPage {
     key: 'actions',
     menu: null,
     boxes: [
-      { kind: 'text', id: 0, name: 'title', x: 0, y: 0, w: W, h: 36, z: 0, pad: 4, bright: 3, content: oneLine(`MENU${cue ? ` · ${splitScripts(cue).termLine.toUpperCase()}` : ''}`, 560) },
+      { kind: 'text', id: 0, name: 'title', x: 0, y: 0, w: W, h: 36, z: 0, pad: 4, bright: 3, content: oneLine(`MENU${cue ? ` · ${displayCase(splitScripts(cue).termLine)}` : ''}`, 560) },
       { kind: 'list', id: 0, name: 'actions', x: 8, y: 40, w: 560, h: 208, z: 0, items: actionItems(s).map(i => i.label), capture: true },
       { kind: 'text', id: 0, name: 'hint', x: 0, y: 252, w: W, h: 36, z: 0, pad: 4, bright: 1, content: 'TAP select   ▲▼ move   2×TAP back' },
     ],
