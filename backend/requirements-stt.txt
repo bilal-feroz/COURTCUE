@@ -1,0 +1,3 @@
+# Optional: local speech recognition (no API key). Downloads a Whisper model
+# (~140 MB for base.en) on first use into backend/models/.
+faster-whisper==1.2.1
