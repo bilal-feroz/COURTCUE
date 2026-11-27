@@ -240,7 +240,13 @@ class LiveSession:
                 now = self.listening
                 if now != reported:
                     reported = now
-                    await self.broadcast(self.status_msg("Listening" if now else "No audio arriving from the glasses"))
+                    if now:
+                        message = "Listening"
+                    elif self.status == "live":
+                        message = "No audio arriving from the glasses"
+                    else:
+                        message = ""
+                    await self.broadcast(self.status_msg(message))
         except asyncio.CancelledError:
             pass
 
