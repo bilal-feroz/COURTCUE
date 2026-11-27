@@ -50,6 +50,42 @@ def similarity(a: str, b: str) -> float:
     return 1.0 - prev[lb] / la
 
 
+_PHONETIC_RULES: tuple[tuple[str, str], ...] = (
+    ("ph", "f"), ("ch", "k"), ("ck", "k"), ("qu", "kw"), ("q", "k"), ("x", "ks"),
+    ("ce", "se"), ("ci", "si"), ("cy", "si"), ("c", "k"), ("z", "s"), ("y", "i"),
+    ("th", "t"), ("gh", "g"), ("rh", "r"),
+)
+
+
+def phonetic_key(word: str) -> str:
+    """Rough sound-alike key for Latin-script words.
+
+    Recognisers spell unfamiliar words the way they sound: "cholecystectomy"
+    comes back as "colosystectomy". Collapsing spelling variants and vowel
+    colour lets the matcher see they are the same word. Non-Latin text is
+    returned unchanged.
+    """
+    if not word.isascii():
+        return word
+    w = word.lower()
+    for a, b in _PHONETIC_RULES:
+        w = w.replace(a, b)
+    out: list[str] = []
+    for ch in w:
+        c = "a" if ch in "aeiou" else ch
+        if not out or out[-1] != c:
+            out.append(c)
+    return "".join(out)
+
+
+def sound_alike(a: str, b: str) -> float:
+    """Best of spelling similarity and (discounted) sound-alike similarity."""
+    raw = similarity(a, b)
+    if raw >= 0.999:
+        return raw
+    return max(raw, similarity(phonetic_key(a), phonetic_key(b)) * 0.93)
+
+
 def _unique_entries(keys: list[PhraseKey]) -> list[TermEntry]:
     seen: set[int] = set()
     out: list[TermEntry] = []
@@ -181,7 +217,7 @@ def _fuzzy_pass(tokens: list[Token], index: GlossaryIndex, covered: list[bool]) 
                 kj = key.joined
                 if abs(len(kj) - len(joined)) > max(2, int(0.25 * len(kj))):
                     continue
-                sim = similarity(joined, kj)
+                sim = sound_alike(joined, kj)
                 if sim >= threshold and (best is None or sim > best[0]):
                     best = (sim, w, key)
         if best:

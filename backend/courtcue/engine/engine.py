@@ -74,7 +74,10 @@ class TerminologyEngine:
                 surface=_surface(utt.text, tokens, m.span),
                 match_type=m.match_type,
                 confidence=conf,
-                uncertain=choice.ambiguous or conf < self.uncertain_below,
+                # A repaired misrecognition is a guess, however plausible: say so.
+                uncertain=choice.ambiguous
+                or conf < self.uncertain_below
+                or (m.match_type == MatchType.FUZZY and m.similarity < 0.95),
                 token_span=m.span,
                 alternatives=choice.alternatives,
                 reason=choice.reason,
