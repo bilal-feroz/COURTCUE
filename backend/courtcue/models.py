@@ -97,6 +97,7 @@ class InterpretingSession(Base):
     status: Mapped[str] = mapped_column(String(16), default="ready")  # ready|live|paused|ended|interrupted
     # live_mic: real microphone + STT. demo_script: scripted transcript events.
     # demo_audio: a prepared recording streamed through the real STT pipeline.
+    # typed: text typed into the console for testing (never shown as speech).
     mode: Mapped[str | None] = mapped_column(String(16), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
