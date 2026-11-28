@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 55% 40% at 50% 42%, rgba(60,250,68,0.08), rgba(7,9,10,0) 72%), #07090A; }
+    .pr-col { position: absolute; top: 250px; width: 520px; text-align: center; }
+    #pr-c1 { left: 180px; } #pr-c2 { left: 700px; } #pr-c3 { left: 1220px; }
+    .pr-num { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 176px; line-height: 1; color: #3CFA44; }
+    .pr-num small { font-size: 96px; color: #9AA198; }
+    .pr-word { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 78px; line-height: 1.1; color: #3CFA44; padding-top: 30px; }
+    .pr-lab { margin-top: 26px; font-family: "Inter", sans-serif; font-size: 28px; line-height: 1.35; color: #E8EBE7; }
+    #pr-stack { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 24px;
+      letter-spacing: 0.14em; color: #9AA198; }
+    #pr-track { position: absolute; left: 0; right: 0; top: 750px; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 24px;
+      letter-spacing: 0.14em; color: #3CFA44; }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+    <div id="pr-c1" class="pr-col"><div class="pr-num"><span id="pr-n1">0</span><small>/29</small></div>
+      <div class="pr-lab">glossary terms cued through<br />real speech recognition</div></div>
+    <div id="pr-c2" class="pr-col"><div class="pr-num"><span id="pr-n2">0</span></div>
+      <div class="pr-lab">automated tests,<br />all passing</div></div>
+    <div id="pr-c3" class="pr-col"><div class="pr-word">EVEN HUB<br />SIMULATOR</div>
+      <div class="pr-lab">verified end to end in the<br />official G2 simulator</div></div>
+    <div id="pr-stack">CLAUDE SONNET 5.5 · FASTER-WHISPER · FASTAPI · EVEN HUB SDK 0.0.16</div>
+    <div id="pr-track">TRACK 04 · AI ASSISTANTS &amp; WORK</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const count = (sel, to, t) => {
+      const o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: to, duration: 1.3, ease: "power3.out", onUpdate: () => {
+        document.querySelector(sel).textContent = String(Math.round(o.v));
+      } }, t);
+    };
+    // "Twenty-eight of twenty-nine terms caught, through real speech recognition."
+    tl.fromTo("#pr-c1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.9);
+    count("#pr-n1", 28, 0.95);
+    // "Eighty-one automated tests."
+    tl.fromTo("#pr-c2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 5.7);
+    count("#pr-n2", 81, 5.75);
+    // "Verified in the official Even Hub simulator."
+    tl.fromTo("#pr-c3", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 8.05);
+    tl.fromTo(["#pr-stack", "#pr-track"], { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.25 }, 8.8);
+    tl.to(["#pr-c1", "#pr-c2", "#pr-c3", "#pr-stack", "#pr-track"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 11.6);
+    window.__timelines["proof"] = tl;
+  </script>
+</template>
