@@ -65,7 +65,7 @@ class Settings:
 
     # Unknown-term explanations through Claude. Off when no key is present.
     anthropic_api_key: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_API_KEY", ""))
-    claude_model: str = field(default_factory=lambda: os.environ.get("COURTCUE_CLAUDE_MODEL", "claude-opus-5-5"))
+    claude_model: str = field(default_factory=lambda: os.environ.get("COURTCUE_CLAUDE_MODEL", "claude-sonnet-5-5"))
     claude_effort: str = field(default_factory=lambda: os.environ.get("COURTCUE_CLAUDE_EFFORT", "low"))
     ai_timeout_s: float = field(default_factory=lambda: _float("COURTCUE_AI_TIMEOUT_S", 8.0))
     ai_enabled: bool = field(default_factory=lambda: _bool("COURTCUE_AI_ENABLED", True))
