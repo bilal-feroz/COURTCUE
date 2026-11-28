@@ -95,3 +95,22 @@ def test_non_json_output_returns_none():
 def test_null_explainer_never_invents():
     n = NullExplainer()
     assert not n.available and asyncio.run(n.explain(QUERY)) is None
+
+
+def test_lens_equivalent_keeps_one_short_rendering():
+    from courtcue.ai.claude import _lens_equivalent
+
+    assert _lens_equivalent("دعوى ظاهرة الصحة / قرينة ظاهرة (يُقال أيضاً)") == "دعوى ظاهرة الصحة"
+    assert _lens_equivalent("أو بي سي يو إيه (OPC UA)، المعيار الموحد") == "أو بي سي يو إيه"
+    assert _lens_equivalent("ليفيتيراسيتام") == "ليفيتيراسيتام"
+
+
+def test_thinking_off_only_on_sonnet_5_5_and_without_fallbacks():
+    ex = ClaudeExplainer(api_key="k", model="claude-sonnet-5-5", thinking="off")
+    plain = FakeMessages([_response(KNOWN)])
+    ex._client = SimpleNamespace(messages=plain, beta=SimpleNamespace(messages=FakeMessages([])))
+    asyncio.run(ex.explain(QUERY))
+    assert plain.calls[0]["thinking"] == {"type": "between_tools"}
+    assert "fallbacks" not in plain.calls[0]
+    other = ClaudeExplainer(api_key="k", model="claude-opus-5-5", thinking="off")
+    assert other.thinking_off is False
