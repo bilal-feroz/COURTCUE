@@ -31,8 +31,9 @@ Rules:
   procedure, legal doctrine, organisation, technology, standard, etc.). If you are not sure what it is,
   or it may be a misrecognised or invented word, return known=false and leave the other fields empty.
 - definition: at most 8 plain words, readable at a glance. No dosages, no advice, no diagnosis.
-- detail: one or two short factual sentences.
-- target_equivalent: the term interpreters commonly use in the target language. If the term is usually
+- detail: one or two short factual sentences. Mention alternative target-language renderings here.
+- target_equivalent: the ONE term interpreters most commonly use in the target language, at most four
+  words, no alternatives, slashes or parentheses (it is shown on a tiny display). If the term is usually
   kept or transliterated, give that form. If you do not know an established equivalent, leave it empty.
   Never present an unofficial rendering as an official or legally authoritative translation.
 - pronunciation: simple English respelling with the stressed syllable in capitals.
@@ -66,12 +67,19 @@ FALLBACK_BETA = "server-side-fallback-2026-07-01"
 class ClaudeExplainer:
     name = "claude"
 
-    def __init__(self, api_key: str, model: str, effort: str = "low", timeout_s: float = 8.0):
+    def __init__(
+        self, api_key: str, model: str, effort: str = "low", timeout_s: float = 8.0, thinking: str = "adaptive"
+    ):
         self.model = model
         self.effort = effort
         self.timeout_s = timeout_s
+        # Thinking off is a Sonnet 5.5 option ("between_tools"); other models
+        # reject it, so it is only sent there.
+        self.thinking_off = thinking == "off" and model.startswith("claude-sonnet-5-5")
         self._client = anthropic.AsyncAnthropic(api_key=api_key, timeout=timeout_s, max_retries=1) if api_key else None
-        self._use_fallbacks = True
+        # Server-side fallbacks re-run the same request on another model, which
+        # would not accept between_tools, so they are only used with thinking on.
+        self._use_fallbacks = not self.thinking_off
 
     @property
     def available(self) -> bool:
@@ -98,6 +106,8 @@ class ClaudeExplainer:
             messages=[{"role": "user", "content": self._user_message(query)}],
             output_config={"effort": self.effort, "format": {"type": "json_schema", "schema": SCHEMA}},
         )
+        if self.thinking_off:
+            params["thinking"] = {"type": "between_tools"}
         try:
             if self._use_fallbacks:
                 try:
@@ -141,13 +151,24 @@ class ClaudeExplainer:
             category=str(data.get("category", "")).strip(),
             definition=str(data.get("definition", "")).strip(),
             detail=str(data.get("detail", "")).strip(),
-            target_equivalent=str(data.get("target_equivalent", "")).strip(),
+            target_equivalent=_lens_equivalent(str(data.get("target_equivalent", ""))),
             pronunciation=str(data.get("pronunciation", "")).strip(),
             confidence=_clamp(data.get("confidence", 0.0)),
             caution=str(data.get("caution", "")).strip(),
             model=response.model,
             latency_ms=latency,
         )
+
+
+def _lens_equivalent(text: str) -> str:
+    """Keep only the first rendering: the lens has room for one short phrase."""
+    text = text.strip()
+    for sep in (" / ", "/", "(", "،", ";", ",", " or ", " أو "):
+        if sep in text:
+            head = text.split(sep, 1)[0].strip()
+            if head:
+                text = head
+    return text[:60]
 
 
 def _clamp(v) -> float:
