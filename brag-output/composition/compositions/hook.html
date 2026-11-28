@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07090A; }
+    #hk-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #hk-glow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0;
+      background: radial-gradient(ellipse 50% 36% at 50% 50%, rgba(242,193,78,0.16), rgba(7,9,10,0) 72%); }
+    #hk-ecg { position: absolute; left: 0; top: 420px; width: 1920px; height: 240px; }
+    #hk-flat { fill: none; stroke: #8E968C; stroke-width: 2.5; stroke-linecap: round; }
+    #hk-spike { fill: none; stroke: #E8EBE7; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    #hk-sent { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "Inter", sans-serif; font-size: 46px; color: #9AA198; }
+    #hk-sent span { display: inline-block; margin: 0 0.12em; opacity: 0; }
+    #hk-word { position: absolute; left: 0; right: 0; top: 420px; text-align: center; font-family: "Oswald", sans-serif; font-weight: 700;
+      font-size: 176px; line-height: 1; letter-spacing: 0.03em; color: #F2C14E; opacity: 0; }
+    #hk-count { position: absolute; left: 0; right: 0; top: 660px; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 72px;
+      color: #F2C14E; opacity: 0; }
+    #hk-count small { font-size: 28px; letter-spacing: 0.2em; color: #9AA198; margin-left: 14px; }
+    #hk-ff { position: absolute; left: 528px; top: 324px; width: 864px; height: 432px; border-radius: 20px; overflow: hidden; background: #000; opacity: 0;
+      box-shadow: 0 0 0 2px rgba(60,250,68,0.5), 0 0 90px rgba(60,250,68,0.2); }
+    #hk-ff img { position: absolute; left: 0; top: 0; width: 864px; height: 432px; background: #000; }
+    #hk-rem { position: absolute; left: 0; right: 0; top: 388px; text-align: center; font-family: "Oswald", sans-serif; font-weight: 700;
+      font-size: 112px; letter-spacing: 0.03em; color: #E8EBE7; }
+    #hk-rem span { display: inline-block; margin: 0 0.12em; opacity: 0; }
+    #hk-back { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 32px;
+      letter-spacing: 0.22em; color: #3CFA44; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hk-glow"></div>
+    <div id="hk-stage">
+      <svg id="hk-ecg" viewBox="0 0 1920 240">
+        <path id="hk-flat" d="M0,120 L1920,120"/>
+        <path id="hk-spike" d="M760,120 L792,120 L812,98 L832,120 L860,120 L884,24 L912,214 L938,120 L996,120 L1024,104 L1052,120 L1100,120"/>
+      </svg>
+      <div id="hk-sent"><span>“…and</span><span>the</span><span>surgeons</span><span>recommend</span><span>a</span><span>laparoscopic</span></div>
+      <div id="hk-word">CHOLECYSTECTOMY</div>
+      <div id="hk-count"><span id="hk-n">1.00</span><small>SECONDS</small></div>
+      <div id="hk-ff"><img src="assets/lens/chole.png" alt="" /></div>
+      <div id="hk-rem"><span>REMEMBER</span><span>THIS</span><span>SENTENCE.</span></div>
+      <div id="hk-back">IT'S COMING BACK.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // A heartbeat on a flat line: the same frame the film ends on.
+    const beat = (t, peak = 1) => {
+      tl.fromTo("#hk-spike", { opacity: 0, scaleY: 0.1 }, { opacity: peak, scaleY: 1, duration: 0.07, ease: "power2.out", transformOrigin: "50% 50%", immediateRender: t < 0.1 }, t);
+      tl.to("#hk-spike", { opacity: 0, scaleY: 0.1, duration: 0.3, ease: "power2.in" }, t + 0.08);
+    };
+    beat(0.06); beat(1.12, 0.8);
+
+    // The doctor's sentence, word by word with the voice.
+    const words = [0.55, 0.67, 0.77, 1.21, 2.07, 2.41];
+    document.querySelectorAll("#hk-sent span").forEach((el, i) => {
+      tl.fromTo(el, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, words[i]);
+    });
+
+    // Anticipation: the frame leans back a hair before the word hits.
+    tl.fromTo("#hk-stage", { scale: 1 }, { scale: 0.985, duration: 0.48, ease: "power2.inOut", transformOrigin: "960px 540px" }, 2.7);
+    // The word slams in from the right, smeared, and the room goes amber.
+    tl.fromTo("#hk-word", { opacity: 0, x: 520, scaleX: 1.9 }, { opacity: 1, x: 0, scaleX: 1, duration: 0.2, ease: "expo.out", transformOrigin: "50% 50%" }, 3.19);
+    tl.fromTo("#hk-stage", { scale: 0.985 }, { scale: 1, duration: 0.25, ease: "expo.out", immediateRender: false }, 3.19);
+    tl.fromTo("#hk-stage", { x: 0, y: 0 }, { keyframes: [{ x: -10, y: 4, duration: 0.04 }, { x: 8, y: -3, duration: 0.04 }, { x: -5, y: 2, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }], immediateRender: false }, 3.22);
+    tl.fromTo("#hk-glow", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 3.19);
+    tl.to("#hk-sent", { opacity: 0.35, duration: 0.4 }, 3.25);
+    tl.to("#hk-flat", { stroke: "#F2C14E", duration: 0.3 }, 3.19);
+    beat(3.42); beat(3.98); beat(4.46);
+
+    // One second, ticking away.
+    tl.fromTo("#hk-count", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 3.45);
+    const c = { v: 1 };
+    tl.fromTo(c, { v: 1 }, { v: 0, duration: 1.0, ease: "none", onUpdate: () => {
+      document.querySelector("#hk-n").textContent = c.v.toFixed(2);
+    } }, 3.5);
+
+    // Time's up: the word is gone before they can catch it.
+    tl.to("#hk-word", { x: -760, scaleX: 2.1, opacity: 0, duration: 0.22, ease: "power3.in" }, 4.5);
+    tl.to(["#hk-count", "#hk-sent"], { opacity: 0, duration: 0.18 }, 4.55);
+    tl.to("#hk-glow", { opacity: 0, duration: 0.4 }, 4.6);
+    tl.to("#hk-flat", { stroke: "#8E968C", duration: 0.3 }, 4.6);
+
+    // A glimpse of the other ending.
+    tl.fromTo("#hk-ff", { opacity: 0, x: 0 }, { keyframes: [
+      { opacity: 0.9, x: 14, duration: 0.03 }, { opacity: 0, x: -10, duration: 0.03 }, { opacity: 1, x: 0, duration: 0.04 },
+      { opacity: 1, duration: 0.1 }, { opacity: 0.2, x: 8, duration: 0.03 }, { opacity: 0, x: 0, duration: 0.04 } ] }, 4.72);
+
+    // "Remember this sentence. It's coming back."
+    const rem = [4.85, 5.17, 5.43];
+    document.querySelectorAll("#hk-rem span").forEach((el, i) => {
+      tl.fromTo(el, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, rem[i]);
+    });
+    tl.fromTo("#hk-back", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 6.0);
+
+    // Rewind: everything whips right and the line is all that is left.
+    tl.to(["#hk-rem", "#hk-back"], { x: 900, opacity: 0, duration: 0.25, ease: "power3.in" }, 7.05);
+    beat(7.12, 0.9);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
