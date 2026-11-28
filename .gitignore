@@ -41,3 +41,4 @@ brag-output/composition/.hyperframes/
 brag-output/composition/.waveform-cache/
 brag-output/composition/renders/
 brag-output/*.poster.mp4
+brag-output/.brag.hf-transaction-*/
