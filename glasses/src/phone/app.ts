@@ -18,7 +18,7 @@ interface Health { ok: boolean; stt: { provider: string; available: boolean; mes
 interface Sample { key: string; name: string; session_name: string; category: string; source_lang: string; target_lang: string; description: string; term_count: number; glossary_id: number }
 interface GlossaryInfo { id: number; name: string; category: string; source_lang: string; target_lang: string; is_reusable: boolean; origin: string; term_count: number }
 interface Term { id: number; term: string; target_equivalent: string; definition: string; pronunciation: string; category: string; abbreviation: string; verification: string; requires_context: boolean }
-interface Unknown { id: number; session_id: number; surface: string; guessed_category: string; reason: string; ai_definition: string; ai_equivalent: string; ai_pronunciation: string; ai_confidence: number; status: string; saved_by_user: boolean; verified_definition: string; verified_equivalent: string; verified_pronunciation: string; snippet: string | null }
+interface Unknown { id: number; session_id: number; surface: string; ai_term: string; guessed_category: string; reason: string; ai_definition: string; ai_equivalent: string; ai_pronunciation: string; ai_confidence: number; status: string; saved_by_user: boolean; verified_definition: string; verified_equivalent: string; verified_pronunciation: string; snippet: string | null }
 
 export class Companion {
   private root: HTMLElement
@@ -467,6 +467,8 @@ export class Companion {
     const def = h('input', { type: 'text', value: u.verified_definition, placeholder: u.ai_definition ? `AI draft: ${u.ai_definition}` : 'Verified definition (≈ 5–8 words)' })
     const eq = h('input', { type: 'text', value: u.verified_equivalent, dir: 'auto', placeholder: u.ai_equivalent ? `AI draft: ${u.ai_equivalent}` : 'Target-language equivalent' })
     const pron = h('input', { type: 'text', value: u.verified_pronunciation, placeholder: u.ai_pronunciation || 'Pronunciation' })
+    // Prefill the spelling Claude identified; the recogniser may have misheard it.
+    const term = h('input', { type: 'text', value: u.ai_term || u.surface, placeholder: 'Term as it should be written' })
     const msg = h('p', { class: 'small' })
     const done = u.status === 'added'
     return h('div', { class: 'card unknown-item' },
@@ -475,12 +477,13 @@ export class Companion {
       u.snippet ? h('p', { class: 'small' }, `“…${u.snippet}…”`) : null,
       u.ai_definition ? h('p', { class: 'small' }, h('span', { class: 'badge ai' }, 'AI · unverified'), ` ${u.ai_definition}${u.ai_equivalent ? ` · ${u.ai_equivalent}` : ''}`) : null,
       done ? h('p', { class: 'small muted' }, 'Added to your glossary.') : h('div', { class: 'unknown-item' },
+        h('label', { class: 'field' }, u.ai_term && u.ai_term.toLowerCase() !== u.surface.toLowerCase() ? `Term (heard “${u.surface}”, AI suggests “${u.ai_term}”)` : 'Term', term),
         h('div', { class: 'grid2' }, def, eq), pron, msg,
         h('div', { class: 'row' },
           h('button', { class: 'btn primary', onclick: async () => {
             try {
               await patch(`/api/unknown/${u.id}`, { verified_definition: def.value, verified_equivalent: eq.value, verified_pronunciation: pron.value })
-              const r = await post<{ verification: string }>(`/api/unknown/${u.id}/add-to-glossary`, {})
+              const r = await post<{ verification: string }>(`/api/unknown/${u.id}/add-to-glossary`, { term: term.value.trim() || u.surface })
               msg.textContent = r.verification === 'verified' ? 'Added to “My verified terms”.' : 'Added as “needs review” (AI draft, not verified by you).'
               setTimeout(() => this.draw(), 900)
             } catch (e) { msg.textContent = e instanceof ApiError ? e.message : String(e) }
