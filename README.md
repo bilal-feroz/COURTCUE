@@ -146,13 +146,13 @@ The first start downloads the Whisper models (~75 MB tiny.en + ~140 MB base.en) 
 ```powershell
 cd glasses
 npm install
-npm run dev          # http://localhost:5173 (the backend is found at <same host>:8787)
+npm run dev          # http://127.0.0.1:5191 (the backend is found at <same host>:8787)
 ```
 
 **Simulator:**
 
 ```powershell
-npx evenhub-simulator "http://localhost:5173/?sample=medical&demo=script" --automation-port 9898
+npx evenhub-simulator "http://127.0.0.1:5191/?sample=medical&demo=script" --automation-port 9898
 ```
 
 `?sample=medical|legal|conference` creates a fresh session. `&demo=script|audio|typed` starts a demo mode. A URL can never start the microphone; that always needs a tap.
@@ -160,7 +160,7 @@ npx evenhub-simulator "http://localhost:5173/?sample=medical&demo=script" --auto
 **Real G2 (developer mode):** run the backend and the dev server on the same LAN, then:
 
 ```powershell
-npx evenhub qr --url http://<your-lan-ip>:5173
+npx evenhub qr --url http://<your-lan-ip>:5191
 ```
 
 **Package (.ehpk):**

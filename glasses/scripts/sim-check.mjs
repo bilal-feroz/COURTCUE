@@ -1,6 +1,6 @@
 // Drive and record the Even Hub simulator through its automation API.
 //
-//   npx evenhub-simulator "http://localhost:5173/?sample=medical&demo=script" --automation-port 9898
+//   npx evenhub-simulator "http://127.0.0.1:5191/?sample=medical&demo=script" --automation-port 9898
 //   node scripts/sim-check.mjs --seconds 90 --out sim-frames [--input "tap@20,up@30,double@40"]
 //
 // Saves every distinct glasses frame (576×288 PNG) with its timestamp, sends

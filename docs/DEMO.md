@@ -14,7 +14,7 @@ cd glasses; npm run dev
 Have the simulator ready but don't start it yet. Use `demo=audio` to show real recognition (needs `make_demo_audio.ps1` to have been run once), or `demo=script` for a fully deterministic run:
 
 ```powershell
-npx evenhub-simulator "http://localhost:5173/?sample=medical&demo=audio" --automation-port 9898
+npx evenhub-simulator "http://127.0.0.1:5191/?sample=medical&demo=audio" --automation-port 9898
 ```
 
 To record the lens frames for editing:
