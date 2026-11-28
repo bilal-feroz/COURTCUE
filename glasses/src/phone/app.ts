@@ -204,13 +204,7 @@ export class Companion {
       h('h2', {}, `Glossary · ${g.glossary.name} · ${g.terms.length} terms`),
       h('div', { class: 'card', style: 'overflow-x:auto' }, h('table', {},
         h('thead', {}, h('tr', {}, h('th', {}, 'Term'), h('th', {}, 'Equivalent'), h('th', {}, 'Lens definition'), h('th', {}, 'Say'), h('th', {}, 'Status'))),
-        h('tbody', {}, ...g.terms.map(t => h('tr', {},
-          h('td', {}, h('b', {}, t.term), t.abbreviation && t.abbreviation !== t.term ? h('div', { class: 'small muted' }, t.abbreviation) : null, t.requires_context ? h('div', { class: 'small muted' }, 'needs context') : null),
-          h('td', { class: 'ar' }, t.target_equivalent),
-          h('td', {}, t.definition, h('div', { class: 'small muted' }, t.category)),
-          h('td', { class: 'small' }, t.pronunciation),
-          h('td', {}, h('span', { class: `badge ${t.verification === 'verified' ? 'v' : ''}` }, t.verification)),
-        ))),
+        h('tbody', {}, ...g.terms.map(t => this.termRow(t))),
       )),
       this.addTermForm(g.glossary.id),
       this.importForms(g.glossary.id),
@@ -250,6 +244,59 @@ export class Companion {
   private async startMode(mode: Mode) {
     await this.ctl.start(mode)
     this.go('live')
+  }
+
+  private termRow(t: Term): HTMLElement {
+    const row = h('tr', {},
+      h('td', {}, h('b', {}, t.term), t.abbreviation && t.abbreviation !== t.term ? h('div', { class: 'small muted' }, t.abbreviation) : null, t.requires_context ? h('div', { class: 'small muted' }, 'needs context') : null),
+      h('td', { class: 'ar' }, t.target_equivalent),
+      h('td', {}, t.definition, h('div', { class: 'small muted' }, t.category)),
+      h('td', { class: 'small' }, t.pronunciation),
+      h('td', {},
+        h('span', { class: `badge ${t.verification === 'verified' ? 'v' : ''}` }, t.verification),
+        h('div', { class: 'row', style: 'margin-top:6px' },
+          h('button', { class: 'btn slim', onclick: () => row.replaceWith(this.termEditor(t)) }, 'Edit'),
+          h('button', { class: 'btn slim danger', onclick: async () => {
+            if (!confirm(`Delete “${t.term}” from this glossary?`)) return
+            await del(`/api/terms/${t.id}`)
+            this.draw()
+          } }, 'Delete'),
+        ),
+      ),
+    )
+    return row
+  }
+
+  /** Inline editor for one glossary term (the interpreter's own corrections). */
+  private termEditor(t: Term): HTMLElement {
+    const f = {
+      term: h('input', { type: 'text', value: t.term }),
+      eq: h('input', { type: 'text', value: t.target_equivalent, dir: 'auto' }),
+      def: h('input', { type: 'text', value: t.definition, placeholder: 'Lens definition (≈ 5–8 words)' }),
+      pron: h('input', { type: 'text', value: t.pronunciation, placeholder: 'Pronunciation' }),
+      abbr: h('input', { type: 'text', value: t.abbreviation, placeholder: 'Abbreviation' }),
+      cat: h('input', { type: 'text', value: t.category, placeholder: 'Category' }),
+      ver: h('select', {}, ...['unverified', 'verified', 'needs_review'].map(v => h('option', { value: v, selected: v === t.verification }, v))),
+    }
+    const err = h('p', { class: 'error' })
+    return h('tr', {}, h('td', { colspan: 5 },
+      h('div', { class: 'grid2' }, f.term, f.eq, f.def, f.pron, f.abbr, f.cat),
+      h('label', { class: 'field', style: 'margin-top:8px' }, 'Verification', f.ver),
+      err,
+      h('div', { class: 'row', style: 'margin-top:8px' },
+        h('button', { class: 'btn primary', onclick: async () => {
+          try {
+            await patch(`/api/terms/${t.id}`, {
+              term: f.term.value.trim(), target_equivalent: f.eq.value.trim(), definition: f.def.value.trim(),
+              pronunciation: f.pron.value.trim(), abbreviation: f.abbr.value.trim(), category: f.cat.value.trim(),
+              verification: f.ver.value,
+            })
+            this.draw()
+          } catch (e) { err.textContent = (e as Error).message }
+        } }, 'Save'),
+        h('button', { class: 'btn', onclick: () => this.draw() }, 'Cancel'),
+      ),
+    ))
   }
 
   private addTermForm(glossaryId: number): HTMLElement {
