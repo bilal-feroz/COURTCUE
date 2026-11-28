@@ -172,3 +172,34 @@ def test_unknown_session_socket_closes_cleanly(client):
     with client.websocket_connect("/ws/live/9999") as ws:
         msg = ws.receive_json()
         assert msg["type"] == "error" and msg["fatal"]
+
+
+def test_ai_corrected_spelling_reaches_review_and_glossary(client, monkeypatch):
+    from courtcue.ai.base import Explanation
+    from courtcue.live import runtime
+
+    class FakeClaude:
+        name = "claude"
+        available = True
+
+        async def explain(self, query):
+            return Explanation(known=True, term="levetiracetam", definition="Anti-seizure medicine",
+                               target_equivalent="ليفيتيراسيتام", confidence=0.96, model="fake")
+
+    monkeypatch.setattr(runtime, "make_explainer", lambda: FakeClaude())
+    sess, ws = start_live(client)
+    with ws:
+        ws.receive_json()
+        ws.send_json({"type": "start", "mode": "typed"})
+        until(ws, "status")
+        ws.send_json({"type": "typed", "text": "He was prescribed levitiracetam after the seizure."})
+        assert until(ws, "cue")["cue"]["kind"] == "pending"
+        upd = until(ws, "cue_update")["cue"]
+        assert upd["kind"] == "ai" and upd["term"] == "levetiracetam" and upd["heard"] == "levitiracetam"
+        ws.send_json({"type": "end"})
+        summary = until(ws, "ended")["summary"]
+    assert [d["term"] for d in summary["unknown"]] == ["levetiracetam"]
+    unk = client.get(f"/api/review/unknown?session_id={sess['id']}").json()[0]
+    assert unk["surface"] == "levitiracetam" and unk["ai_term"] == "levetiracetam"
+    added = client.post(f"/api/unknown/{unk['id']}/add-to-glossary", json={"term": unk["ai_term"]}).json()
+    assert added["verification"] == "needs_review"  # AI draft, not yet confirmed by the interpreter
