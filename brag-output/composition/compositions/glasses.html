@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 50% 42% at 50% 52%, rgba(60,250,68,0.10), rgba(7,9,10,0) 70%), #07090A; }
+    #gl-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #gl-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .gl-frame { fill: none; stroke: #3B423C; stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+    .gl-edge { fill: none; stroke: #5C655D; stroke-width: 2; }
+    .gl-glass { fill: rgba(232,235,231,0.035); }
+    .gl-mic { fill: #5C655D; }
+    #gl-display { fill: rgba(60,250,68,0.10); stroke: rgba(60,250,68,0.75); stroke-width: 2; }
+    #gl-card { position: absolute; left: 1074px; top: 452px; width: 322px; height: 161px; image-rendering: auto; opacity: 0; }
+    .gl-line { fill: none; stroke: #E8EBE7; stroke-width: 2; }
+    .gl-dot { fill: #E8EBE7; }
+    .gl-label { position: absolute; font-family: "Inter", sans-serif; font-size: 28px; line-height: 1.3; color: #E8EBE7; }
+    .gl-label b { display: block; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 22px; letter-spacing: 0.18em; color: #3CFA44; margin-bottom: 6px; }
+    #gl-lab-mic { left: 300px; top: 168px; width: 520px; }
+    #gl-lab-tap { left: 1260px; top: 168px; width: 470px; }
+    #gl-lab-disp { left: 1220px; top: 760px; width: 520px; }
+    #gl-ripple { fill: none; stroke: #3CFA44; stroke-width: 3; }
+  </style>
+  <div id="root" data-composition-id="glasses" data-width="1920" data-height="1080">
+    <div id="gl-cam">
+      <svg id="gl-svg" viewBox="0 0 1920 1080">
+        <!-- temples -->
+        <path class="gl-frame" d="M470,430 L250,400"/><path class="gl-frame" d="M1450,430 L1670,400"/>
+        <!-- lenses -->
+        <rect class="gl-glass" x="470" y="380" width="430" height="290" rx="120"/>
+        <rect class="gl-glass" x="1020" y="380" width="430" height="290" rx="120"/>
+        <rect class="gl-frame" x="470" y="380" width="430" height="290" rx="120"/>
+        <rect class="gl-frame" x="1020" y="380" width="430" height="290" rx="120"/>
+        <rect class="gl-edge" x="478" y="388" width="414" height="274" rx="114"/>
+        <rect class="gl-edge" x="1028" y="388" width="414" height="274" rx="114"/>
+        <!-- bridge -->
+        <path class="gl-frame" d="M900,450 Q960,412 1020,450"/>
+        <!-- microphone array -->
+        <circle id="gl-m1" class="gl-mic" cx="600" cy="381" r="6"/><circle id="gl-m2" class="gl-mic" cx="770" cy="381" r="6"/>
+        <circle id="gl-m3" class="gl-mic" cx="1150" cy="381" r="6"/><circle id="gl-m4" class="gl-mic" cx="1320" cy="381" r="6"/>
+        <!-- display area in the right lens -->
+        <rect id="gl-display" x="1070" y="448" width="330" height="169" rx="10" opacity="0"/>
+        <!-- callouts -->
+        <path id="gl-l-mic" class="gl-line" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M770,381 L770,300 L560,300 L560,276"/>
+        <circle id="gl-d-mic" class="gl-dot" cx="770" cy="381" r="5" opacity="0"/>
+        <path id="gl-l-tap" class="gl-line" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M1560,416 L1560,300 L1480,300 L1480,276"/>
+        <circle id="gl-ripple" cx="1560" cy="416" r="14" opacity="0"/>
+        <path id="gl-l-disp" class="gl-line" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M1300,617 L1300,700 L1400,700 L1400,750"/>
+      </svg>
+      <img id="gl-card" src="assets/lens/chole.png" alt="" />
+    </div>
+    <div id="gl-lab-mic" class="gl-label"><b>4-MIC ARRAY</b>Listens only after you tap start</div>
+    <div id="gl-lab-tap" class="gl-label"><b>TEMPLE TOUCH · R1 RING</b>Tap to start. No phone in hand.</div>
+    <div id="gl-lab-disp" class="gl-label"><b>576 × 288 · MONOCHROME GREEN</b>One quiet card in your line of sight</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const label = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, t);
+    const line = (sel, t) => tl.fromTo(sel, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, t);
+    // The glasses arrive out of the green light.
+    tl.fromTo("#gl-svg", { opacity: 0, scale: 0.94, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.2, ease: "expo.out", transformOrigin: "960px 525px" }, 0.1);
+    // "…through their own microphones"
+    tl.fromTo(["#gl-m1", "#gl-m2", "#gl-m3", "#gl-m4"], { fill: "#5C655D" }, { fill: "#E8EBE7", duration: 0.2, stagger: 0.08 }, 2.55);
+    tl.fromTo("#gl-d-mic", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.65);
+    line("#gl-l-mic", 2.7);
+    label("#gl-lab-mic", 3.0);
+    // "…only after the interpreter taps start."
+    tl.fromTo("#gl-ripple", { opacity: 0.9, attr: { r: 10 } }, { opacity: 0, attr: { r: 46 }, duration: 0.6, ease: "power2.out" }, 5.3);
+    line("#gl-l-tap", 5.35);
+    label("#gl-lab-tap", 5.6);
+    // "…finds the specialist terms, and places one quiet card in their line of sight."
+    tl.fromTo("#gl-display", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 7.9);
+    tl.fromTo("#gl-card", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "none" }, 9.7);
+    line("#gl-l-disp", 8.05);
+    label("#gl-lab-disp", 8.3);
+    // Push into the right lens.
+    tl.to(["#gl-lab-mic", "#gl-lab-tap", "#gl-lab-disp", "#gl-l-mic", "#gl-l-tap", "#gl-l-disp", "#gl-d-mic"], { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 12.4);
+    tl.fromTo("#gl-cam", { scale: 1, x: 0, y: 0 }, { scale: 3.6, x: -275, y: 15, duration: 1.6, ease: "power3.in", transformOrigin: "1235px 532px" }, 12.6);
+    tl.to("#gl-cam", { opacity: 0, duration: 0.3, ease: "power2.in" }, 14.1);
+    window.__timelines["glasses"] = tl;
+  </script>
+</template>
