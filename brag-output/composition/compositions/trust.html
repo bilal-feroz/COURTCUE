@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 40% 42% at 72% 46%, rgba(60,250,68,0.08), rgba(7,9,10,0) 72%), #07090A; }
+    .tr-line { position: absolute; left: 192px; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 78px; letter-spacing: 0.04em; color: #E8EBE7; }
+    #tr-1 { top: 170px; } #tr-2 { top: 280px; }
+    #tr-3 { top: 400px; width: 820px; font-size: 54px; line-height: 1.18; color: #E8EBE7; }
+    #tr-3 em { font-style: normal; color: #3CFA44; }
+    #tr-4 { top: 560px; width: 820px; font-size: 54px; line-height: 1.18; }
+    .tr-chips { position: absolute; left: 192px; top: 708px; width: 840px; }
+    .tr-chip { display: inline-block; margin: 0 12px 14px 0; padding: 8px 14px; border-radius: 8px; border: 2px solid rgba(60,250,68,0.55);
+      font-family: "IBM Plex Mono", monospace; font-size: 24px; letter-spacing: 0.12em; color: #3CFA44; }
+    #tr-lens { position: absolute; left: 1060px; top: 250px; width: 691px; height: 346px; border-radius: 20px; background: #000; overflow: hidden;
+      box-shadow: 0 0 0 2px rgba(60,250,68,0.38), 0 0 80px rgba(60,250,68,0.14), 0 30px 100px rgba(0,0,0,0.8); }
+    #tr-lens img { position: absolute; left: 0; top: 0; width: 691px; height: 346px; background: #000; }
+    #tr-ring { position: absolute; left: 1052px; top: 236px; width: 220px; height: 64px; border-radius: 32px; border: 3px solid #3CFA44; }
+    #tr-cap { position: absolute; left: 1060px; top: 616px; width: 691px; font-family: "IBM Plex Mono", monospace; font-size: 22px; letter-spacing: 0.16em; color: #9AA198; }
+  </style>
+  <div id="root" data-composition-id="trust" data-width="1920" data-height="1080">
+    <div id="tr-1" class="tr-line">NO AUDIO STORED.</div>
+    <div id="tr-2" class="tr-line">NO TRANSCRIPT STORED.</div>
+    <div id="tr-3" class="tr-line"><em>● LISTENING</em> only when sound is really arriving.</div>
+    <div id="tr-4" class="tr-line">Every card says where it came from.</div>
+    <div class="tr-chips">
+      <span id="tr-c1" class="tr-chip">GLOSSARY</span><span id="tr-c2" class="tr-chip">MY TERMS</span>
+      <span id="tr-c3" class="tr-chip">NOT IN GLOSSARY · AI · UNVERIFIED</span><span id="tr-c4" class="tr-chip">UNRECOGNISED TERM</span>
+    </div>
+    <div id="tr-lens"><img src="assets/lens/listening.png" alt="" /></div>
+    <div id="tr-ring"></div>
+    <div id="tr-cap">REAL SIMULATOR MICROPHONE · FRAMES ARRIVING</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const slam = (sel, t) => tl.fromTo(sel, { opacity: 0, x: -24, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, t);
+    slam("#tr-1", 0.95);
+    slam("#tr-2", 2.85);
+    // "The listening light only shines when sound is really arriving…"
+    slam("#tr-3", 4.75);
+    tl.fromTo("#tr-lens", { opacity: 0, scale: 0.96, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 4.8);
+    tl.fromTo("#tr-ring", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 5.5);
+    tl.fromTo("#tr-cap", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 5.6);
+    // "…and every card shows where it came from."
+    slam("#tr-4", 8.5);
+    tl.fromTo(["#tr-c1", "#tr-c2", "#tr-c3", "#tr-c4"], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out", stagger: 0.3 }, 9.0);
+    tl.to(["#tr-1", "#tr-2", "#tr-3", "#tr-4", ".tr-chips", "#tr-lens", "#tr-ring", "#tr-cap"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 12.0);
+    window.__timelines["trust"] = tl;
+  </script>
+</template>
