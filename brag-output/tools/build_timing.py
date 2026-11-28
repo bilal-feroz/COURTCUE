@@ -18,21 +18,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 COMP = ROOT / "composition"
 
-# id, scene slot (s), narration clip, narration offset inside the scene (s)
+# id, narration clip, narration offset inside the scene (s), slot (s) or None,
+# and for None the hold after the narration ends (negative = an L-cut: the next
+# scene arrives under the last word). Cuts follow the voice, so nothing sits
+# silent between scenes.
 SCENES = [
-    ("open", 22.0, "s01", 3.2),
-    ("oldway", 12.5, "s02", 1.2),
-    ("title", 10.5, "s03", 3.0),
-    ("glasses", 14.5, "s04", 1.0),
-    ("cue", 13.0, "s05", 1.0),
-    ("flow", 15.0, "s06", 1.0),
-    ("unknown", 15.5, "s07", 1.0),
-    ("control", 15.5, "s08", 1.0),
-    ("trust", 12.5, "s09", 1.0),
-    ("review", 9.5, "s10", 1.0),
-    ("proof", 12.0, "s11", 1.0),
-    ("close", 14.0, "s12", 1.2),
+    ("hook", "h01", 4.85, 7.3, 0),
+    ("open", "s01", 1.2, None, 0.4),
+    ("oldway", "s02", 1.2, None, 0.7),
+    ("title", "s03", 3.0, None, 0.5),
+    ("glasses", "s04", 1.0, 13.5, 0),
+    ("moment", "m01", 4.4, None, 0.25),
+    ("cue", "s05", 1.0, None, 0.0),
+    ("inside", "i01", 1.0, 14.6, 0),
+    ("flow", "s06", 1.0, None, 0.0),
+    ("unknown", "s07", 1.0, None, 0.6),
+    ("control", "s08", 1.0, None, 0.25),
+    ("trust", "s09", 1.0, None, 0.3),
+    ("review", "s10", 1.0, 9.3, 0),
+    ("proof", "s11", 1.0, 11.2, 0),
+    ("close", "s12", 1.2, 13.8, 0),
 ]
+
+# Lines already written large on screen get no subtitle underneath.
+NO_CAPTIONS = {"h01"}
 
 # What the subtitles say (written forms; the TTS input spelled some words out).
 DISPLAY = {
@@ -47,6 +56,9 @@ DISPLAY = {
     "s09": "No audio is stored. No transcript is stored. The listening light only shines when sound is really arriving, and every card shows where it came from.",
     "s10": "After the session, unknown terms become verified glossary entries. Next time, they're simply known.",
     "s11": "28 of 29 terms caught, through real speech recognition. 81 automated tests. Verified in the official Even Hub simulator.",
+    "h01": "Remember this sentence. It's coming back.",
+    "m01": "Same sentence. This time, the answer is already there.",
+    "i01": "Inside that second: the glasses stream their own audio. Speech recognition guesses fast, then checks carefully. The engine matches the glossary, even half-heard words. Only unknown terms reach Claude.",
     "s12": "COURTCUE doesn't replace interpreters. It gives them the right word, at the exact moment they need it… without ever looking away.",
 }
 
@@ -114,14 +126,15 @@ def main() -> None:
     heard = json.loads((ROOT / "vo" / "words.json").read_text(encoding="utf-8"))
     t = 0.0
     timeline, captions, anchors = [], [], {}
-    for sid, slot, clip, offset in SCENES:
+    for sid, clip, offset, slot, hold in SCENES:
         wav = COMP / "assets" / "vo" / f"{clip}.wav"
         dur = duration(wav)
-        assert offset + dur <= slot + 0.01, f"{sid}: narration overruns its slot"
+        if slot is None:
+            slot = round(offset + dur + hold, 2)
         words = DISPLAY[clip].split()
         times = align(words, heard[clip])
         anchors[sid] = [(w, round(offset + s, 2)) for w, (s, _) in zip(words, times)]
-        for g in groups(words, times):
+        for g in ([] if clip in NO_CAPTIONS else groups(words, times)):
             captions.append({
                 "text": g["text"],
                 "start": round(t + offset + g["start"] - 0.05, 3),
