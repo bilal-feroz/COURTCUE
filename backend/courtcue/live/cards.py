@@ -133,6 +133,9 @@ def apply_explanation(card: dict, exp: Explanation | None, min_confidence: float
         )
     else:
         card.update(kind="unknown", label=LABELS["unknown"], definition=_possible_from_card(card))
+        # Claude's advice when it can't identify a term ("likely misheard; ask
+        # the speaker to spell it") is useful to the interpreter: keep it.
+        card["caution"] = exp.caution if exp else ""
         if exp is None:
             card["source"] = "No explanation available (AI off, offline or timed out)"
         else:
