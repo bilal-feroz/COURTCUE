@@ -60,49 +60,49 @@
     const blurOut = (sel, t, d = 0.25) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
 
     // Hook: a heartbeat draws across the dark, then the place and time.
-    tl.fromTo("#open-ecg-path", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 2.6, ease: "none" }, 0.1);
-    tl.fromTo("#open-ecg-path", { stroke: "#8E968C" }, { stroke: "#E8EBE7", duration: 0.15, yoyo: true, repeat: 1 }, 1.45);
-    blurIn("#open-k1", 0.9);
-    blurIn("#open-k2", 1.3);
+    tl.fromTo("#open-ecg-path", { strokeDashoffset: 0 }, { strokeDashoffset: 0, duration: 0.1, ease: "none" }, 0);
+    tl.fromTo("#open-ecg-path", { stroke: "#8E968C" }, { stroke: "#E8EBE7", duration: 0.15, yoyo: true, repeat: 1 }, 0.12);
+    blurIn("#open-k1", 0.25);
+    blurIn("#open-k2", 0.5);
     // "Abu Dhabi. A hospital consultation."
-    tl.to("#open-ecg", { opacity: 0.18, duration: 0.6, ease: "power2.inOut" }, 3.0);
-    tl.fromTo("#open-t1", { opacity: 0, scale: 1.12, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.0, ease: "expo.out" }, 3.15);
-    blurIn("#open-t2", 4.25, 0.6);
-    blurOut(["#open-t1", "#open-t2", "#open-k1", "#open-k2"], 5.7, 0.35);
-    tl.to("#open-ecg", { opacity: 0, duration: 0.4 }, 5.7);
+    tl.to("#open-ecg", { opacity: 0.18, duration: 0.6, ease: "power2.inOut" }, 1);
+    tl.fromTo("#open-t1", { opacity: 0, scale: 1.12, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.0, ease: "expo.out" }, 1.15);
+    blurIn("#open-t2", 2.25, 0.6);
+    blurOut(["#open-t1", "#open-t2", "#open-k1", "#open-k2"], 3.7, 0.35);
+    tl.to("#open-ecg", { opacity: 0, duration: 0.4 }, 3.7);
 
     // The three people, lit as the voice names them.
-    tl.fromTo(["#open-doc", "#open-pat", "#open-int"], { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out", stagger: 0.12 }, 5.9);
-    tl.fromTo(["#open-l-doc", "#open-l-pat", "#open-l-int"], { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.12 }, 6.1);
-    tl.to("#open-doc path, #open-doc circle", { stroke: "#E8EBE7", duration: 0.3 }, 6.36);
-    tl.to("#open-pat path, #open-pat circle", { stroke: "#E8EBE7", duration: 0.3 }, 7.6);
-    tl.to("#open-int path, #open-int circle", { stroke: "#E8EBE7", strokeWidth: 3.5, duration: 0.3 }, 10.16);
-    tl.to("#open-l-int", { color: "#E8EBE7", duration: 0.3 }, 10.16);
+    tl.fromTo(["#open-doc", "#open-pat", "#open-int"], { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out", stagger: 0.12 }, 3.9);
+    tl.fromTo(["#open-l-doc", "#open-l-pat", "#open-l-int"], { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.12 }, 4.1);
+    tl.to("#open-doc path, #open-doc circle", { stroke: "#E8EBE7", duration: 0.3 }, 4.36);
+    tl.to("#open-pat path, #open-pat circle", { stroke: "#E8EBE7", duration: 0.3 }, 5.6);
+    tl.to("#open-int path, #open-int circle", { stroke: "#E8EBE7", strokeWidth: 3.5, duration: 0.3 }, 8.16);
+    tl.to("#open-l-int", { color: "#E8EBE7", duration: 0.3 }, 8.16);
     // Words travel doctor → interpreter → patient ("carries every single word").
     ["#open-d1", "#open-d2", "#open-d3", "#open-d4", "#open-d5", "#open-d6"].forEach((d, i) => {
-      const t0 = 9.3 + i * 0.42;
+      const t0 = 7.3 + i * 0.42;
       tl.fromTo(d, { x: 610, y: 0, opacity: 0 }, { x: 900, opacity: 1, duration: 0.7, ease: "power1.inOut" }, t0);
       tl.to(d, { x: 1300, duration: 0.8, ease: "power1.inOut" }, t0 + 0.75);
       tl.to(d, { opacity: 0, duration: 0.2 }, t0 + 1.4);
     });
 
     // The doctor's sentence assembles… and stalls on one word.
-    tl.fromTo("#open-sentence span", { opacity: 0, filter: "blur(6px)", color: "#3D433E" }, { opacity: 1, filter: "blur(0px)", color: "#9AA198", duration: 0.16, stagger: 0.09, ease: "power2.out" }, 12.9);
-    tl.fromTo("#open-word", { opacity: 0, filter: "blur(14px)", scale: 1.18 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.9, ease: "expo.out" }, 15.8);
-    tl.fromTo("#open-word", { x: 0 }, { keyframes: [{ x: -6, duration: 0.05 }, { x: 5, duration: 0.05 }, { x: -3, duration: 0.05 }, { x: 0, duration: 0.05 }] }, 16.75);
-    blurIn("#open-q", 14.5, 0.4);
-    tl.to("#open-int path, #open-int circle", { stroke: "#F2C14E", duration: 0.3 }, 14.5);
+    tl.fromTo("#open-sentence span", { opacity: 0, filter: "blur(6px)", color: "#3D433E" }, { opacity: 1, filter: "blur(0px)", color: "#9AA198", duration: 0.16, stagger: 0.09, ease: "power2.out" }, 10.9);
+    tl.fromTo("#open-word", { opacity: 0, filter: "blur(14px)", scale: 1.18 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.9, ease: "expo.out" }, 13.8);
+    tl.fromTo("#open-word", { x: 0 }, { keyframes: [{ x: -6, duration: 0.05 }, { x: 5, duration: 0.05 }, { x: -3, duration: 0.05 }, { x: 0, duration: 0.05 }] }, 14.75);
+    blurIn("#open-q", 12.5, 0.4);
+    tl.to("#open-int path, #open-int circle", { stroke: "#F2C14E", duration: 0.3 }, 12.5);
     // "…about a second to get it right."
-    tl.fromTo("#open-ring", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 17.45);
-    tl.fromTo("#open-count", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 17.45);
-    tl.fromTo("#open-ring-c", { strokeDashoffset: 0 }, { strokeDashoffset: 100, duration: 1.0, ease: "none" }, 17.6);
+    tl.fromTo("#open-ring", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 15.45);
+    tl.fromTo("#open-count", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 15.45);
+    tl.fromTo("#open-ring-c", { strokeDashoffset: 0 }, { strokeDashoffset: 100, duration: 1.0, ease: "none" }, 15.6);
     const counter = { v: 1.0 };
     tl.fromTo(counter, { v: 1.0 }, { v: 0.0, duration: 1.0, ease: "none", onUpdate: () => {
       document.querySelector("#open-count").textContent = `${counter.v.toFixed(1)} s`;
-    } }, 17.6);
-    tl.to(["#open-sentence", "#open-doc", "#open-pat", "#open-l-doc", "#open-l-pat"], { opacity: 0.25, duration: 0.8, ease: "power2.inOut" }, 18.8);
+    } }, 15.6);
+    tl.to(["#open-sentence", "#open-doc", "#open-pat", "#open-l-doc", "#open-l-pat"], { opacity: 0.25, duration: 0.8, ease: "power2.inOut" }, 16.8);
     // Dip to black.
-    tl.fromTo("#open-black", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.in" }, 21.3);
+    tl.fromTo("#open-black", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.in" }, 19.3);
     window.__timelines["open"] = tl;
   </script>
 </template>
