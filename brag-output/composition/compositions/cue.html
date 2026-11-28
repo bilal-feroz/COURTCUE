@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 45% 40% at 62% 42%, rgba(60,250,68,0.10), rgba(7,9,10,0) 72%), #07090A; }
+    #cu-honest { position: absolute; left: 192px; top: 96px; font-family: "IBM Plex Mono", monospace; font-size: 24px; letter-spacing: 0.16em; color: #9AA198; }
+    #cu-lens { position: absolute; left: 520px; top: 160px; width: 1152px; height: 576px; border-radius: 26px; background: #000; overflow: hidden;
+      box-shadow: 0 0 0 2px rgba(60,250,68,0.38), 0 0 90px rgba(60,250,68,0.16), 0 40px 120px rgba(0,0,0,0.8); }
+    #cu-lens img { position: absolute; left: 0; top: 0; width: 1152px; height: 576px; image-rendering: pixelated; background: #000; }
+    #cu-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .cu-line { fill: none; stroke: #E8EBE7; stroke-width: 2; }
+    .cu-dot { fill: #E8EBE7; }
+    .cu-label { position: absolute; font-family: "Inter", sans-serif; font-size: 28px; line-height: 1.3; color: #E8EBE7; }
+    .cu-label b { display: block; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 22px; letter-spacing: 0.18em; color: #3CFA44; margin-bottom: 4px; }
+    #cu-lab-term { left: 192px; top: 236px; width: 300px; }
+    #cu-lab-def { left: 192px; top: 430px; width: 300px; }
+    #cu-lab-src { left: 192px; top: 588px; width: 300px; }
+    #cu-lab-ar { left: 1150px; top: 50px; width: 600px; text-align: right; }
+    #cu-ticker { position: absolute; left: 520px; width: 1152px; top: 772px; font-family: "Inter", sans-serif; font-size: 30px; color: #6F766D; }
+    #cu-ticker span { display: inline-block; margin-right: 0.28em; opacity: 0; }
+    #cu-ticker .hot { color: #E8EBE7; }
+    #cu-mark { position: absolute; left: 1112px; top: 820px; font-family: "IBM Plex Mono", monospace; font-size: 22px; letter-spacing: 0.18em; color: #3CFA44; }
+  </style>
+  <div id="root" data-composition-id="cue" data-width="1920" data-height="1080">
+    <div id="cu-honest">REAL G2 LENS FRAMES · OFFICIAL EVEN HUB SIMULATOR</div>
+    <div id="cu-lens">
+      <img id="cu-f0" src="assets/lens/listening.png" alt="" />
+      <img id="cu-f1" src="assets/lens/chole.png" alt="" />
+    </div>
+    <svg id="cu-svg" viewBox="0 0 1920 1080">
+      <path id="cu-l-term" class="cu-line" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M530,276 L496,276"/>
+      <circle id="cu-d-term" class="cu-dot" cx="530" cy="276" r="5" opacity="0"/>
+      <path id="cu-l-ar" class="cu-line" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M1660,368 L1700,368 L1700,140"/>
+      <circle id="cu-d-ar" class="cu-dot" cx="1660" cy="368" r="5" opacity="0"/>
+      <path id="cu-l-def" class="cu-line" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M530,472 L496,472"/>
+      <circle id="cu-d-def" class="cu-dot" cx="530" cy="472" r="5" opacity="0"/>
+      <path id="cu-l-src" class="cu-line" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M530,604 L496,626"/>
+      <circle id="cu-d-src" class="cu-dot" cx="530" cy="604" r="5" opacity="0"/>
+    </svg>
+    <div id="cu-lab-term" class="cu-label"><b>TERM</b>Spotted in the doctor's speech</div>
+    <div id="cu-lab-ar" class="cu-label"><b>ARABIC EQUIVALENT</b>Drawn as an image: the G2 font has no Arabic glyphs</div>
+    <div id="cu-lab-def" class="cu-label"><b>5-WORD DEFINITION</b>Readable at a glance</div>
+    <div id="cu-lab-src" class="cu-label"><b>SOURCE ON EVERY CARD</b>Session glossary · unverified</div>
+    <div id="cu-ticker"><span>“…the</span><span>surgeons</span><span>recommend</span><span>a</span><span>laparoscopic</span><span class="hot">cholecystectomy,</span><span>and</span><span>after</span><span>the</span><span>operation</span><span>we</span><span>will…”</span></div>
+    <div id="cu-mark">▲ CARD ON THE LENS · SENTENCE STILL GOING</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const label = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, t);
+    const line = (sel, dot, t) => {
+      tl.fromTo(dot, { opacity: 0 }, { opacity: 1, duration: 0.12 }, t);
+      tl.fromTo(sel, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, t + 0.05);
+    };
+    // Through the lens: listening, then the card lands.
+    tl.fromTo("#cu-lens", { opacity: 0, scale: 1.18, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0);
+    tl.fromTo("#cu-f1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 0.35);
+    tl.fromTo("#cu-honest", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.6);
+    // "The term." / "Its Arabic equivalent, drawn right on the lens." / "And five words that explain it."
+    line("#cu-l-term", "#cu-d-term", 1.05); label("#cu-lab-term", 1.25);
+    line("#cu-l-ar", "#cu-d-ar", 2.1); label("#cu-lab-ar", 2.35);
+    line("#cu-l-def", "#cu-d-def", 5.25); label("#cu-lab-def", 5.45);
+    line("#cu-l-src", "#cu-d-src", 6.5); label("#cu-lab-src", 6.7);
+    // "Often there, before the doctor has even finished the sentence."
+    tl.fromTo("#cu-ticker span", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.2, ease: "power2.out" }, 7.3);
+    tl.fromTo("#cu-mark", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 8.5);
+    // Blur swap into the montage.
+    tl.to(["#cu-svg", "#cu-lab-term", "#cu-lab-ar", "#cu-lab-def", "#cu-lab-src", "#cu-ticker", "#cu-mark"], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 12.6);
+    window.__timelines["cue"] = tl;
+  </script>
+</template>
