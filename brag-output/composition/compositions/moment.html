@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 45% 40% at 62% 42%, rgba(60,250,68,0.10), rgba(7,9,10,0) 72%), #07090A; }
+    #mo-kick { position: absolute; left: 192px; top: 92px; font-family: "IBM Plex Mono", monospace; font-size: 28px; letter-spacing: 0.18em; color: #3CFA44; }
+    #mo-lens { position: absolute; left: 520px; top: 160px; width: 1152px; height: 576px; border-radius: 26px; background: #000; overflow: hidden;
+      box-shadow: 0 0 0 2px rgba(60,250,68,0.38), 0 0 90px rgba(60,250,68,0.16), 0 40px 120px rgba(0,0,0,0.8); }
+    #mo-lens img { position: absolute; left: 0; top: 0; width: 1152px; height: 576px; image-rendering: pixelated; background: #000; }
+    #mo-flash { position: absolute; left: 520px; top: 160px; width: 1152px; height: 576px; border-radius: 26px; opacity: 0;
+      box-shadow: 0 0 0 4px #3CFA44, 0 0 140px rgba(60,250,68,0.55); }
+    #mo-ticker { position: absolute; left: 520px; width: 1152px; top: 772px; font-family: "Inter", sans-serif; font-size: 30px; color: #6F766D; }
+    #mo-ticker span { display: inline-block; margin-right: 0.28em; opacity: 0; }
+    #mo-mark { position: absolute; left: 1112px; top: 862px; font-family: "IBM Plex Mono", monospace; font-size: 22px; letter-spacing: 0.18em; color: #3CFA44; opacity: 0; }
+    #mo-stat { position: absolute; left: 672px; top: 40px; width: 1000px; text-align: right; font-family: "Oswald", sans-serif; font-weight: 500;
+      font-size: 44px; letter-spacing: 0.03em; color: #E8EBE7; opacity: 0; }
+    #mo-stat em { font-style: normal; color: #3CFA44; }
+    #mo-stat small { display: block; font-family: "IBM Plex Mono", monospace; font-size: 20px; letter-spacing: 0.16em; color: #9AA198; }
+  </style>
+  <div id="root" data-composition-id="moment" data-width="1920" data-height="1080">
+    <div id="mo-kick">THE SAME SENTENCE.</div>
+    <div id="mo-lens">
+      <img id="mo-f0" src="assets/lens/listening.png" alt="" />
+      <img id="mo-f1" src="assets/lens/chole.png" alt="" />
+    </div>
+    <div id="mo-flash"></div>
+    <div id="mo-stat"><em>6 OF 8</em> CUES LANDED MID-SENTENCE<small>REAL-TIME TEST · MEDICAL DEMO</small></div>
+    <div id="mo-ticker"><span>“…and</span><span>the</span><span>surgeons</span><span>recommend</span><span>a</span><span>laparoscopic</span><span id="mo-hot">cholecystectomy,</span><span>and</span><span>after</span><span>the</span><span>operation,</span><span>we</span><span>will</span><span>monitor</span><span>her</span><span>overnight.”</span></div>
+    <div id="mo-mark">▲ ON THE LENS · SENTENCE STILL GOING</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Rewind: the card from the glasses shot flickers back to an empty, listening lens.
+    tl.fromTo("#mo-f1", { opacity: 1 }, { keyframes: [
+      { opacity: 0, duration: 0.05 }, { opacity: 1, duration: 0.05 }, { opacity: 0, duration: 0.05 },
+      { opacity: 0.8, duration: 0.04 }, { opacity: 0, duration: 0.06 } ] }, 0.06);
+    tl.fromTo("#mo-lens", { x: 0 }, { keyframes: [{ x: 10, duration: 0.05 }, { x: -8, duration: 0.05 }, { x: 4, duration: 0.05 }, { x: 0, duration: 0.05 }] }, 0.06);
+    tl.fromTo("#mo-kick", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.3);
+
+    // The doctor says it again, word by word.
+    const words = [0.30, 0.42, 0.52, 0.96, 1.82, 2.16, 2.94, 4.28, 4.62, 4.94, 5.10, 6.08, 6.30, 6.46, 6.84, 7.12];
+    document.querySelectorAll("#mo-ticker span").forEach((el, i) => {
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, words[i]);
+    });
+
+    // Anticipation: the lens edge charges as the term is heard…
+    tl.fromTo("#mo-flash", { opacity: 0 }, { opacity: 0.55, duration: 0.3, ease: "power2.in" }, 2.98);
+    tl.to("#mo-hot", { color: "#E8EBE7", duration: 0.2 }, 2.94);
+    // …and the card snaps on while the sentence keeps going.
+    tl.to("#mo-f1", { opacity: 1, duration: 0.02, ease: "none" }, 3.3);
+    tl.to("#mo-flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, 3.32);
+    tl.fromTo("#mo-lens", { scale: 1 }, { keyframes: [{ scale: 1.018, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.3, ease: "expo.out" }], immediateRender: false }, 3.3);
+    tl.to("#mo-hot", { color: "#3CFA44", duration: 0.15 }, 3.3);
+    tl.fromTo("#mo-mark", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.6);
+
+    // "Same sentence. This time, the answer is already there."
+    tl.fromTo("#mo-stat", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 4.45);
+
+    // Hand over to the card's anatomy: only the lens stays.
+    tl.to(["#mo-kick", "#mo-stat", "#mo-ticker", "#mo-mark"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, 7.78);
+    window.__timelines["moment"] = tl;
+  </script>
+</template>
