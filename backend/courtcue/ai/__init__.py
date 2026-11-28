@@ -18,4 +18,5 @@ def make_explainer() -> TermExplainer:
         model=settings.claude_model,
         effort=settings.claude_effort,
         timeout_s=settings.ai_timeout_s,
+        thinking=settings.claude_thinking,
     )

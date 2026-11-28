@@ -67,6 +67,8 @@ class Settings:
     anthropic_api_key: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_API_KEY", ""))
     claude_model: str = field(default_factory=lambda: os.environ.get("COURTCUE_CLAUDE_MODEL", "claude-sonnet-5-5"))
     claude_effort: str = field(default_factory=lambda: os.environ.get("COURTCUE_CLAUDE_EFFORT", "low"))
+    # "adaptive" (model decides) or "off" (Sonnet 5.5 between_tools: no thinking, lowest latency).
+    claude_thinking: str = field(default_factory=lambda: os.environ.get("COURTCUE_CLAUDE_THINKING", "adaptive"))
     ai_timeout_s: float = field(default_factory=lambda: _float("COURTCUE_AI_TIMEOUT_S", 8.0))
     ai_enabled: bool = field(default_factory=lambda: _bool("COURTCUE_AI_ENABLED", True))
 
