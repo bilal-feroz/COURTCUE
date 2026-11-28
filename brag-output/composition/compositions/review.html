@@ -1,0 +1,72 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Sans Arabic"; src: url("assets/fonts/NotoSansArabic-Bold.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 40% 42% at 70% 46%, rgba(60,250,68,0.08), rgba(7,9,10,0) 72%), #07090A; }
+    #rv-phone { position: absolute; left: 300px; top: 96px; width: 440px; height: 800px; border-radius: 56px; background: #1B1C1B;
+      border: 3px solid #2A2F2B; box-shadow: 0 40px 120px rgba(0,0,0,0.7); overflow: hidden; font-family: "Inter", sans-serif; }
+    #rv-notch { position: absolute; left: 160px; top: 16px; width: 120px; height: 26px; border-radius: 14px; background: #050605; }
+    #rv-h { position: absolute; left: 26px; top: 70px; font-size: 17px; letter-spacing: 0.14em; color: #9AA198; }
+    #rv-brand { position: absolute; left: 26px; top: 96px; font-weight: 700; font-size: 20px; letter-spacing: 0.14em; color: #E8EBE7; }
+    .rv-stat { position: absolute; width: 186px; height: 92px; border-radius: 12px; background: #242624; border: 1px solid #3A3E3A; padding: 10px 14px; }
+    .rv-stat b { display: block; font-size: 34px; color: #E8EBE7; }
+    .rv-stat span { font-size: 17px; color: #9AA198; }
+    #rv-s1 { left: 26px; top: 140px; } #rv-s2 { left: 226px; top: 140px; } #rv-s3 { left: 26px; top: 244px; } #rv-s4 { left: 226px; top: 244px; }
+    #rv-card { position: absolute; left: 26px; top: 356px; width: 386px; border-radius: 14px; background: #242624; border: 1px solid #3A3E3A; padding: 16px; }
+    #rv-card h3 { font-size: 24px; color: #E8EBE7; margin-bottom: 4px; }
+    #rv-card p { font-size: 17px; color: #9AA198; margin-bottom: 8px; line-height: 1.35; }
+    .rv-badge { display: inline-block; font-size: 15px; padding: 1px 8px; border-radius: 999px; border: 1px solid #6B5A26; color: #F2C14E; }
+    .rv-input { height: 44px; border-radius: 8px; background: #1B1C1B; border: 1px solid #3A3E3A; padding: 10px 12px; font-size: 19px; color: #E8EBE7; margin-bottom: 8px; }
+    .rv-input span { opacity: 0; }
+    #rv-ar { direction: rtl; font-family: "Noto Sans Arabic", sans-serif; font-weight: 700; text-align: right; }
+    #rv-btn { display: inline-block; margin-top: 4px; padding: 10px 16px; border-radius: 10px; background: #3CFA44; color: #082A0A; font-weight: 700; font-size: 19px; }
+    #rv-toast { position: absolute; left: 26px; top: 712px; width: 386px; padding: 10px 14px; border-radius: 999px; background: #2C2F2C;
+      border: 1px solid #3A3E3A; font-size: 18px; color: #E8EBE7; text-align: center; }
+    #rv-next { position: absolute; left: 900px; top: 190px; font-family: "IBM Plex Mono", monospace; font-size: 24px; letter-spacing: 0.2em; color: #3CFA44; }
+    #rv-lens { position: absolute; left: 900px; top: 240px; width: 806px; height: 403px; border-radius: 22px; background: #000; overflow: hidden;
+      box-shadow: 0 0 0 2px rgba(60,250,68,0.38), 0 0 90px rgba(60,250,68,0.14), 0 40px 120px rgba(0,0,0,0.8); }
+    #rv-lens img { position: absolute; left: 0; top: 0; width: 806px; height: 403px; background: #000; }
+    #rv-tagline { position: absolute; left: 900px; top: 668px; width: 806px; font-family: "Inter", sans-serif; font-size: 30px; color: #E8EBE7; }
+    #rv-tagline b { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 24px; letter-spacing: 0.16em; color: #3CFA44; }
+  </style>
+  <div id="root" data-composition-id="review" data-width="1920" data-height="1080">
+    <div id="rv-phone" data-layout-ignore>
+      <div id="rv-notch"></div>
+      <div id="rv-h">REVIEW · MEDICAL CONSULTATION</div>
+      <div id="rv-brand">COURTCUE</div>
+      <div id="rv-s1" class="rv-stat"><b>9</b><span>terms shown</span></div>
+      <div id="rv-s2" class="rv-stat"><b>8</b><span>glossary matches</span></div>
+      <div id="rv-s3" class="rv-stat"><b>1</b><span>unknown term</span></div>
+      <div id="rv-s4" class="rv-stat"><b>1</b><span>saved for review</span></div>
+      <div id="rv-card">
+        <h3>levetiracetam</h3>
+        <p>heard “levitiracetam” · '-racetam' is a medication name pattern</p>
+        <p><span class="rv-badge">AI · unverified</span> Anticonvulsant drug for treating epileptic seizures</p>
+        <div class="rv-input" id="rv-def"><span>Anti</span><span>-seizure</span><span> medicine</span></div>
+        <div class="rv-input" id="rv-ar">ليفيتيراسيتام</div>
+        <div id="rv-btn">Add to my glossary</div>
+      </div>
+      <div id="rv-toast">Added to “My verified terms”.</div>
+    </div>
+    <div id="rv-next">NEXT SESSION</div>
+    <div id="rv-lens"><img src="assets/lens/myterms.png" alt="" /></div>
+    <div id="rv-tagline"><b>MY TERMS</b>&nbsp; Verified by you. Checked before any AI.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rv-phone", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 0.1);
+    tl.fromTo([".rv-stat"], { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out", stagger: 0.08 }, 0.6);
+    tl.fromTo("#rv-card", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 1.2);
+    // "…unknown terms become verified glossary entries."
+    tl.fromTo("#rv-ar", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.8);
+    tl.fromTo("#rv-def span", { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.3 }, 2.3);
+    tl.fromTo("#rv-btn", { scale: 1 }, { keyframes: [{ scale: 0.94, duration: 0.08 }, { scale: 1, duration: 0.14 }] }, 3.38);
+    tl.fromTo("#rv-toast", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.6);
+    // "Next time, they're simply known."
+    tl.fromTo("#rv-next", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.6);
+    tl.fromTo("#rv-lens", { opacity: 0, scale: 0.96, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 5.7);
+    tl.fromTo("#rv-tagline", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 6.6);
+    tl.to(["#rv-phone", "#rv-next", "#rv-lens", "#rv-tagline"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 9.1);
+    window.__timelines["review"] = tl;
+  </script>
+</template>
