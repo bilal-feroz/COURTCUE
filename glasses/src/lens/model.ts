@@ -206,8 +206,8 @@ function livePage(s: AppState, cue: Cue): LensPage {
   if (density !== 'minimal' || cue.kind === 'unknown' || cue.kind === 'pending') lines.push(cue.definition)
   if (density === 'detailed' && cue.pronunciation) lines.push(`say: ${cue.pronunciation}`)
   const hint =
-    cue.kind === 'unknown' ? 'TAP details   2×TAP save   HOLD pause'
-    : s.session?.status === 'paused' ? 'HOLD to resume listening'
+    s.session?.status === 'paused' ? 'HOLD to resume listening'
+    : cue.kind === 'unknown' && !cue.saved ? 'TAP details   2×TAP menu ▶ Save   HOLD pause'
     : 'TAP details   ▲▼ history   HOLD pause   2×TAP menu'
   return {
     key: 'live',
@@ -233,11 +233,15 @@ function detailBody(cue: Cue, view: DetailView, targetLang: string): string {
     case 'define': {
       if (cue.kind === 'unknown') {
         const why = cue.reason ? `${cue.reason.charAt(0).toUpperCase()}${cue.reason.slice(1)}.` : ''
-        const next = cue.saved ? 'Saved for review.' : 'Save for review?  2×TAP ▶ Save'
+        const next = cue.saved ? 'Saved for review.' : 'Save for review?  2×TAP menu ▶ Save'
         return `Not in your glossary. No reliable definition available.\n${why}\n${next}`
       }
       if (cue.kind === 'pending') return 'Looking up an explanation…\nIt will be marked AI · unverified.'
       const def = cue.detail || cue.definition || 'No definition available.'
+      if (cue.kind === 'ai') {
+        // AI text is never presented as verified; any caution comes first.
+        return `${cue.caution ? `Check: ${cue.caution}\n` : ''}${def}\nAI explanation, not verified.`
+      }
       return `${def}\n${cue.source ? `Source: ${cue.source}` : ''}`
     }
     case 'translate':
