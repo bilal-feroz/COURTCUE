@@ -511,6 +511,8 @@ class LiveSession:
             row = db.get(DetectedTerm, card["id"])
             if row:
                 row.card = {**row.card, **card}
+                # Claude may correct a misheard spelling (levitiracetam → levetiracetam).
+                row.term = card["term"][:200]
                 row.verification = card["verification"]
                 row.source = "ai" if card["kind"] == "ai" else "none"
                 row.confidence = card["confidence"]
