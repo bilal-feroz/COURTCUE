@@ -42,7 +42,7 @@ Read: one card, a few words, provenance always visible. Write: save, define, tra
 Verified in the official Even Hub simulator:
 - lens, input and the real microphone path;
 - recorded-audio demos through real recognition: 28/29 glossary terms cued;
-- 74 automated backend tests.
+- 76 automated backend tests.
 
 Not yet run on G2 hardware.
 
