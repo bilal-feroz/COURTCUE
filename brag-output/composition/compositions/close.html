@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07090A; }
+    #cl-glow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: radial-gradient(ellipse 38% 30% at 50% 44%, rgba(60,250,68,0.18), rgba(7,9,10,0) 72%); }
+    .cl-line { position: absolute; left: 0; right: 0; text-align: center; font-family: "Inter", sans-serif; color: #E8EBE7; }
+    .cl-line span { display: inline-block; margin: 0 0.13em; }
+    #cl-1 { top: 280px; font-size: 56px; font-weight: 700; }
+    #cl-2 { top: 400px; font-size: 52px; }
+    #cl-3 { top: 474px; font-size: 52px; }
+    #cl-4 { top: 590px; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 104px; letter-spacing: 0.03em; color: #3CFA44; }
+    #cl-logo { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "Oswald", sans-serif; font-weight: 700;
+      font-size: 210px; letter-spacing: 0.06em; color: #3CFA44; text-shadow: 0 0 60px rgba(60,250,68,0.35); }
+    #cl-tag { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-family: "Inter", sans-serif; font-size: 40px; color: #E8EBE7; }
+    #cl-url { position: absolute; left: 0; right: 0; top: 670px; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 26px;
+      letter-spacing: 0.08em; color: #9AA198; }
+    #cl-hack { position: absolute; left: 0; right: 0; top: 730px; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 22px;
+      letter-spacing: 0.18em; color: #9AA198; }
+  </style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+    <div id="cl-glow"></div>
+    <div id="cl-1" class="cl-line"><span>COURTCUE</span><span>doesn't</span><span>replace</span><span>interpreters.</span></div>
+    <div id="cl-2" class="cl-line"><span>It</span><span>gives</span><span>them</span><span>the</span><span>right</span><span>word,</span></div>
+    <div id="cl-3" class="cl-line"><span>at</span><span>the</span><span>exact</span><span>moment</span><span>they</span><span>need</span><span>it…</span></div>
+    <div id="cl-4" class="cl-line"><span>without</span><span>ever</span><span>looking</span><span>away.</span></div>
+    <div id="cl-logo">COURTCUE</div>
+    <div id="cl-tag">Terminology cues for interpreters · Even Realities G2</div>
+    <div id="cl-url">github.com/bilal-feroz/COURTCUE</div>
+    <div id="cl-hack">BUILT FOR THE HEADS UP HACKATHON · TRACK 04</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const words = (sel, t, gap) => tl.fromTo(sel, { opacity: 0, color: "#3D433E" }, { opacity: 1, color: "#E8EBE7", duration: 0.14, stagger: gap, ease: "power2.out" }, t);
+    tl.fromTo("#cl-glow", { opacity: 0 }, { opacity: 0.6, duration: 1.2, ease: "power2.inOut" }, 0);
+    // Each word lands as it is spoken.
+    words("#cl-1 span", 1.15, 0.42);
+    words("#cl-2 span", 3.85, 0.17);
+    words("#cl-3 span", 5.1, 0.27);
+    tl.fromTo("#cl-4 span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.3, ease: "power2.out" }, 7.4);
+    // The mark.
+    tl.to(["#cl-1", "#cl-2", "#cl-3", "#cl-4"], { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 9.3);
+    tl.to("#cl-glow", { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 9.3);
+    tl.fromTo("#cl-logo", { opacity: 0, scale: 1.25, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, 9.55);
+    tl.fromTo("#cl-tag", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 10.3);
+    tl.fromTo("#cl-url", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 10.8);
+    tl.fromTo("#cl-hack", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 11.2);
+    window.__timelines["close"] = tl;
+  </script>
+</template>
