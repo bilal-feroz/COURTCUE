@@ -1,0 +1,12 @@
+s01	Abu Dhabi. A hospital consultation. A doctor speaks, a patient listens... and in between, an interpreter carries every single word. Then a word arrives that they've never heard. Cholecystectomy. And they have about a second to get it right.
+s02	Look down at a phone, and the next sentence is already gone. In a clinic, or a courtroom, one missed word can change what someone agrees to.
+s03	So we built Court Cue. Terminology cues for interpreters, on Even Realities G two.
+s04	The glasses listen through their own microphones, only after the interpreter taps start. Court Cue finds the specialist terms, and places one quiet card in their line of sight.
+s05	The term. Its Arabic equivalent, drawn right on the lens. And five words that explain it. Often there, before the doctor has even finished the sentence.
+s06	One card at a time. Abbreviations, expanded. Repeats stay quiet. And when a word has two meanings, like discharge, Court Cue reads the sentence around it, and picks the right one.
+s07	When a term isn't in the glossary, Claude explains it in a few words, clearly marked unverified. And if even Claude isn't sure, the card simply says so. Court Cue never invents a definition.
+s08	Everything happens on the glasses. Tap for details. Swipe for history. Use the ring, or just say: Court Cue, save this term. A long press pauses, and the microphone really turns off.
+s09	No audio is stored. No transcript is stored. The listening light only shines when sound is really arriving, and every card shows where it came from.
+s10	After the session, unknown terms become verified glossary entries. Next time, they're simply known.
+s11	Twenty-eight of twenty-nine terms caught, through real speech recognition. Eighty-one automated tests. Verified in the official Even Hub simulator.
+s12	Court Cue doesn't replace interpreters. It gives them the right word, at the exact moment they need it... without ever looking away.

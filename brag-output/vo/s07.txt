@@ -1,0 +1,1 @@
+When a term isn't in the glossary, Claude explains it in a few words, clearly marked unverified. And if even Claude isn't sure, the card simply says so. Court Cue never invents a definition.

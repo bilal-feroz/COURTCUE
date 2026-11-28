@@ -1,0 +1,1 @@
+Twenty-eight of twenty-nine terms caught, through real speech recognition. Eighty-one automated tests. Verified in the official Even Hub simulator.
