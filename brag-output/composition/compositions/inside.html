@@ -1,0 +1,119 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 60% 40% at 50% 42%, rgba(60,250,68,0.07), rgba(7,9,10,0) 72%), #07090A; }
+    #in-kick { position: absolute; left: 192px; top: 92px; font-family: "IBM Plex Mono", monospace; font-size: 28px; letter-spacing: 0.18em; color: #3CFA44; }
+    #in-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #in-main { fill: none; stroke: #3D433E; stroke-width: 3; }
+    #in-branch { fill: none; stroke: #3D433E; stroke-width: 3; stroke-dasharray: 10 10; }
+    .in-node { fill: #0E1110; stroke: #3D433E; stroke-width: 3; }
+    .in-ico { fill: #6F766D; stroke: none; }
+    .in-ico-s { fill: none; stroke: #6F766D; stroke-width: 4; stroke-linecap: round; }
+    .in-ring { fill: none; stroke: #3CFA44; stroke-width: 2; opacity: 0; }
+    .in-lab { position: absolute; width: 380px; text-align: center; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 32px;
+      letter-spacing: 0.06em; color: #6F766D; }
+    .in-lab span { display: block; margin-top: 8px; font-family: "Inter", sans-serif; font-weight: 400; font-size: 26px; line-height: 1.3;
+      letter-spacing: 0; color: #9AA198; opacity: 0; }
+    #in-lab-mic { left: 110px; top: 500px; } #in-lab-rec { left: 530px; top: 500px; } #in-lab-eng { left: 950px; top: 500px; }
+    #in-lab-lens { left: 1450px; top: 512px; }
+    #in-lab-ai { left: 1450px; top: 724px; width: 400px; text-align: left; }
+    #in-lens { position: absolute; left: 520px; top: 160px; width: 1152px; height: 576px; border-radius: 26px; background: #000; overflow: hidden;
+      box-shadow: 0 0 0 2px rgba(60,250,68,0.38), 0 0 90px rgba(60,250,68,0.16), 0 40px 120px rgba(0,0,0,0.8); }
+    #in-lens img { position: absolute; left: 0; top: 0; width: 1152px; height: 576px; image-rendering: pixelated; background: #000; }
+    .in-pkt { position: absolute; width: 24px; height: 24px; border-radius: 7px; background: #3CFA44; opacity: 0;
+      box-shadow: 0 0 18px rgba(60,250,68,0.9), 0 0 40px rgba(60,250,68,0.5); }
+    #in-pkt { left: 288px; top: 408px; }
+    #in-pkt2 { left: 1368px; top: 408px; background: #E8EBE7; box-shadow: 0 0 18px rgba(232,235,231,0.8); }
+  </style>
+  <div id="root" data-composition-id="inside" data-width="1920" data-height="1080">
+    <div id="in-kick">INSIDE THAT SECOND</div>
+    <svg id="in-svg" viewBox="0 0 1920 1080">
+      <path id="in-main" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M358,420 L1496,420"/>
+      <path id="in-branch" d="M1380,420 L1380,714"/>
+      <circle class="in-ring" id="in-r1" cx="300" cy="420" r="58"/>
+      <circle class="in-ring" id="in-r2" cx="300" cy="420" r="58"/>
+      <circle class="in-ring" id="in-r3" cx="300" cy="420" r="58"/>
+      <g id="in-n-mic"><circle class="in-node" cx="300" cy="420" r="58"/>
+        <circle class="in-ico" cx="270" cy="420" r="6"/><circle class="in-ico" cx="290" cy="420" r="6"/>
+        <circle class="in-ico" cx="310" cy="420" r="6"/><circle class="in-ico" cx="330" cy="420" r="6"/></g>
+      <g id="in-n-rec"><circle class="in-node" cx="720" cy="420" r="58"/>
+        <path class="in-ico-s" d="M690,410 L690,430 M700,398 L700,442 M710,404 L710,436 M720,390 L720,450 M730,400 L730,440 M740,408 L740,432 M750,414 L750,426"/></g>
+      <g id="in-n-eng"><circle class="in-node" cx="1140" cy="420" r="58"/>
+        <circle class="in-ico-s" cx="1132" cy="412" r="18"/><path class="in-ico-s" d="M1145,425 L1162,442"/></g>
+      <g id="in-n-ai"><circle class="in-node" cx="1380" cy="760" r="46"/>
+        <path class="in-ico-s" d="M1380,738 L1380,782 M1361,749 L1399,771 M1361,771 L1399,749"/></g>
+    </svg>
+    <div id="in-lab-mic" class="in-lab">G2 MICROPHONES<span>The glasses' own mics, streaming 16 kHz audio</span></div>
+    <div id="in-lab-rec" class="in-lab">SPEECH RECOGNITION<span>A fast guess every second, then a careful pass</span></div>
+    <div id="in-lab-eng" class="in-lab">TERMINOLOGY ENGINE<span>Glossary match · half-heard words · context</span></div>
+    <div id="in-lab-lens" class="in-lab">ONE CARD<span>576 × 288 · on the lens</span></div>
+    <div id="in-lab-ai" class="in-lab">CLAUDE SONNET 5.5<span>Only for unknown terms · one sentence sent</span></div>
+    <div id="in-lens">
+      <img id="in-f0" src="assets/lens/listening.png" alt="" />
+      <img id="in-f1" src="assets/lens/chole.png" alt="" />
+    </div>
+    <div id="in-pkt" class="in-pkt"></div>
+    <div id="in-pkt2" class="in-pkt"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The mic icon is dots (fill); the others are strokes.
+    const lightNode = (g, t, dots) => {
+      tl.to(g + " .in-node", { stroke: "#3CFA44", duration: 0.25, ease: "power2.out" }, t);
+      if (dots) tl.to(g + " .in-ico", { fill: "#3CFA44", duration: 0.25 }, t);
+      else tl.to(g + " .in-ico-s", { stroke: "#3CFA44", duration: 0.25 }, t);
+    };
+    const lightLab = (lab, t) => {
+      tl.to(lab, { color: "#E8EBE7", duration: 0.25 }, t);
+      tl.fromTo(lab + " span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, t + 0.05);
+    };
+    // A fast hop with a smear: the packet stretches along its path, then settles.
+    const hop = (sel, prop, to, t, d = 0.36) => {
+      tl.to(sel, { [prop]: to, duration: d, ease: "power3.inOut" }, t);
+      tl.fromTo(sel, prop === "x" ? { scaleX: 1 } : { scaleY: 1 }, { keyframes: prop === "x"
+        ? [{ scaleX: 2.6, duration: d * 0.5, ease: "power2.in" }, { scaleX: 1, duration: d * 0.5, ease: "power2.out" }]
+        : [{ scaleY: 2.6, duration: d * 0.5, ease: "power2.in" }, { scaleY: 1, duration: d * 0.5, ease: "power2.out" }] }, t);
+    };
+
+    // Carry across: the lens from the last shot shrinks into its place in the pipeline.
+    tl.fromTo("#in-lens", { x: 0, y: 0, scale: 1 }, { x: 976, y: 188, scale: 0.25, duration: 0.85, ease: "power3.inOut", transformOrigin: "0px 0px" }, 0.1);
+    tl.fromTo("#in-f1", { opacity: 1 }, { opacity: 0, duration: 0.25 }, 1.0);
+    tl.fromTo("#in-kick", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.45);
+    tl.fromTo("#in-main", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 0.6);
+    tl.fromTo(["#in-n-mic", "#in-n-rec", "#in-n-eng"], { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out", stagger: 0.12, transformOrigin: "50% 50%" }, 0.7);
+    tl.fromTo([".in-lab"], { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.08 }, 0.95);
+    tl.fromTo("#in-branch", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 1.0);
+    tl.fromTo("#in-n-ai", { opacity: 0 }, { opacity: 0.6, duration: 0.5 }, 1.1);
+
+    // "…the glasses stream their own audio."
+    lightNode("#in-n-mic", 2.5, true); lightLab("#in-lab-mic", 2.5); lightLab("#in-lab-lens", 1.3);
+    ["#in-r1", "#in-r2", "#in-r3"].forEach((r, i) => {
+      tl.fromTo(r, { opacity: 0.7, attr: { r: 58 } }, { opacity: 0, attr: { r: 118 }, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.6 + i * 0.4);
+    });
+    tl.fromTo("#in-pkt", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 3.85);
+
+    // "Speech recognition guesses fast, then checks carefully."
+    hop("#in-pkt", "x", 420, 4.75);
+    lightNode("#in-n-rec", 5.08); lightLab("#in-lab-rec", 5.08);
+
+    // "The engine matches the glossary, even half-heard words."
+    hop("#in-pkt", "x", 840, 8.4);
+    lightNode("#in-n-eng", 8.74); lightLab("#in-lab-eng", 8.74);
+
+    // "Only unknown terms reach Claude."
+    tl.to("#in-branch", { opacity: 1, stroke: "#E8EBE7", duration: 0.3 }, 12.15);
+    tl.to("#in-n-ai", { opacity: 1, duration: 0.3 }, 12.3);
+    tl.fromTo("#in-pkt2", { opacity: 0, y: 0 }, { opacity: 1, duration: 0.12 }, 12.45);
+    hop("#in-pkt2", "y", 340, 12.5);
+    tl.to("#in-pkt2", { opacity: 0, duration: 0.2 }, 12.95);
+    lightNode("#in-n-ai", 12.82); lightLab("#in-lab-ai", 12.15);
+
+    // And one card lands on the lens.
+    hop("#in-pkt", "x", 1340, 13.8, 0.32);
+    tl.to("#in-pkt", { opacity: 0, duration: 0.1 }, 14.12);
+    tl.to("#in-f1", { opacity: 1, duration: 0.02, ease: "none" }, 14.14);
+    tl.fromTo("#in-lens", { scale: 0.25 }, { keyframes: [{ scale: 0.262, duration: 0.07, ease: "power2.out" }, { scale: 0.25, duration: 0.28, ease: "expo.out" }], immediateRender: false }, 14.14);
+    tl.to("#in-lab-lens", { color: "#3CFA44", duration: 0.2 }, 14.14);
+    window.__timelines["inside"] = tl;
+  </script>
+</template>
