@@ -235,7 +235,8 @@ function detailBody(cue: Cue, view: DetailView, targetLang: string): string {
       if (cue.kind === 'unknown') {
         const why = cue.reason ? `${cue.reason.charAt(0).toUpperCase()}${cue.reason.slice(1)}.` : ''
         const next = cue.saved ? 'Saved for review.' : 'Save for review?  2×TAP menu ▶ Save'
-        return `Not in your glossary. No reliable definition available.\n${why}\n${next}`
+        const ai = cue.caution ? `AI: ${cue.caution}\n` : ''
+        return `Not in your glossary. No reliable definition available.\n${ai}${why}\n${next}`
       }
       if (cue.kind === 'pending') return 'Looking up an explanation…\nIt will be marked AI · unverified.'
       const def = cue.detail || cue.definition || 'No definition available.'
