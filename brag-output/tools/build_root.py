@@ -47,6 +47,8 @@ SFX = [
     ("oldway", 1.90, "keypress-019.wav", 0.22),
     ("oldway", 4.25, "bong_001.ogg", 0.35),                  # "2 sentences missed"
     # The turn.
+    ("title", 0.35, "design/heart.wav", 0.7),                # a slow heartbeat under the question
+    ("title", 1.45, "design/heart.wav", 0.6),
     ("title", 1.95, "design/swell.wav", 0.75),
     ("title", 3.45, "design/impact.wav", 0.85),
     ("title", 3.50, "impactBell_heavy_000.ogg", 0.45),       # COURTCUE mark
@@ -156,12 +158,12 @@ def root_html() -> str:
     # Beds: the hospital room until the turn, then clean air to the end. Never silent.
     turn = START["title"]
     audio.append(
-        f'      <audio id="bed-room" class="clip" data-start="0" data-duration="{round(turn + 1.5, 3)}" data-track-index="18" '
-        f'data-volume="1.6" data-fade-in="0.4" data-fade-out="2.5" src="assets/sfx/design/room.wav"></audio>'
+        f'      <audio id="bed-room" class="clip" data-start="0" data-duration="{round(turn + 1.2, 3)}" data-track-index="18" '
+        f'data-volume="1.6" data-fade-in="0.4" data-fade-out="1.2" src="assets/sfx/design/room.wav"></audio>'
     )
     audio.append(
         f'      <audio id="bed-air" class="clip" data-start="{turn}" data-duration="{round(total - turn, 3)}" data-track-index="17" '
-        f'data-volume="1.5" data-fade-in="2.5" data-fade-out="1.2" src="assets/sfx/design/air.wav"></audio>'
+        f'data-volume="1.5" data-fade-in="0.8" data-fade-out="1.2" src="assets/sfx/design/air.wav"></audio>'
     )
     seam_js, seam_sfx = [], []
     for a, b in zip(scenes, scenes[1:]):
