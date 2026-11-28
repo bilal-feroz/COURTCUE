@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 40% 40% at 70% 45%, rgba(60,250,68,0.09), rgba(7,9,10,0) 72%), #07090A; }
+    #co-head { position: absolute; left: 192px; top: 96px; font-family: "IBM Plex Mono", monospace; font-size: 24px; letter-spacing: 0.2em; color: #3CFA44; }
+    #co-head span { color: #9AA198; }
+    .co-row { position: absolute; left: 192px; width: 640px; }
+    .co-row b { display: block; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 52px; letter-spacing: 0.06em; color: #3D433E; }
+    .co-row i { display: block; font-style: normal; font-family: "Inter", sans-serif; font-size: 28px; color: #6F766D; margin-top: 2px; }
+    #co-r1 { top: 170px; } #co-r2 { top: 290px; } #co-r3 { top: 410px; } #co-r4 { top: 530px; } #co-r5 { top: 650px; }
+    #co-lens { position: absolute; left: 900px; top: 210px; width: 864px; height: 432px; border-radius: 22px; background: #000; overflow: hidden;
+      box-shadow: 0 0 0 2px rgba(60,250,68,0.38), 0 0 90px rgba(60,250,68,0.14), 0 40px 120px rgba(0,0,0,0.8); }
+    #co-lens img { position: absolute; left: 0; top: 0; width: 864px; height: 432px; background: #000; }
+    #co-honest { position: absolute; left: 900px; top: 660px; font-family: "IBM Plex Mono", monospace; font-size: 22px; letter-spacing: 0.18em; color: #9AA198; }
+    #co-ripple { position: absolute; left: 1734px; top: 180px; width: 60px; height: 60px; border-radius: 50%; border: 3px solid #3CFA44; opacity: 0; }
+    #co-bubble { position: absolute; left: 1010px; top: 724px; padding: 14px 22px; border-radius: 22px 22px 22px 6px; background: #121513;
+      border: 2px solid rgba(60,250,68,0.55); font-family: "Inter", sans-serif; font-size: 30px; color: #E8EBE7; }
+    #co-off { position: absolute; left: 1430px; top: 724px; font-family: "IBM Plex Mono", monospace; font-size: 22px; letter-spacing: 0.18em;
+      color: #F2C14E; border: 2px solid rgba(242,193,78,0.6); border-radius: 8px; padding: 10px 16px; }
+  </style>
+  <div id="root" data-composition-id="control" data-width="1920" data-height="1080">
+    <div id="co-head">EVERYTHING HAPPENS ON THE GLASSES <span>· PHONE STAYS IN YOUR POCKET</span></div>
+    <div id="co-r1" class="co-row"><b>TAP</b><i>Details: full definition and source</i></div>
+    <div id="co-r2" class="co-row"><b>SWIPE</b><i>History: earlier cards</i></div>
+    <div id="co-r3" class="co-row"><b>R1 RING</b><i>The same gestures, from your hand</i></div>
+    <div id="co-r4" class="co-row"><b>VOICE</b><i>“Court Cue, save this term.”</i></div>
+    <div id="co-r5" class="co-row"><b>LONG PRESS</b><i>Pause: the microphone turns off</i></div>
+    <div id="co-lens">
+      <img id="co-f0" src="assets/lens/leve-ai.png" alt="" />
+      <img id="co-f1" src="assets/lens/leve-define.png" alt="" />
+      <img id="co-f2" src="assets/lens/history.png" alt="" />
+      <img id="co-f4" src="assets/lens/leve-saved.png" alt="" />
+      <img id="co-f5" src="assets/lens/paused.png" alt="" />
+    </div>
+    <div id="co-honest">REAL G2 LENS FRAMES · EVEN HUB SIMULATOR</div>
+    <div id="co-ripple"></div>
+    <div id="co-bubble">“Court Cue, save this term.”</div>
+    <div id="co-off">■ MICROPHONE OFF</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const swap = (sel, t) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+    const lightRow = (row, t) => {
+      tl.to(`${row} b`, { color: "#3CFA44", duration: 0.25, ease: "power2.out" }, t);
+      tl.to(`${row} i`, { color: "#E8EBE7", duration: 0.25, ease: "power2.out" }, t);
+    };
+    const dimRow = (row, t) => {
+      tl.to(`${row} b`, { color: "#9AA198", duration: 0.3 }, t);
+      tl.to(`${row} i`, { color: "#6F766D", duration: 0.3 }, t);
+    };
+    const tap = (t) => tl.fromTo("#co-ripple", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.55, ease: "power2.out" }, t);
+    tl.fromTo("#co-head", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.9);
+    tl.fromTo(".co-row", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out", stagger: 0.07 }, 0.3);
+    tl.fromTo("#co-lens", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 0.2);
+    tl.fromTo("#co-honest", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.8);
+    // Tap for details.
+    lightRow("#co-r1", 3.45); tap(3.5); swap("#co-f1", 3.6);
+    // Swipe for history.
+    dimRow("#co-r1", 4.9); lightRow("#co-r2", 4.95); tap(4.96); swap("#co-f2", 5.05);
+    // Use the ring.
+    // The ring sends the same gesture back: return to the live card.
+    dimRow("#co-r2", 6.25); lightRow("#co-r3", 6.28); tap(6.3);
+    tl.to(["#co-f1", "#co-f2"], { opacity: 0, duration: 0.12, ease: "none" }, 6.4);
+    // "…or just say: Court Cue, save this term."
+    dimRow("#co-r3", 7.4); lightRow("#co-r4", 7.45);
+    tl.fromTo("#co-bubble", { opacity: 0, y: 12, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "expo.out" }, 8.2);
+    swap("#co-f4", 9.4);
+    // "A long press pauses, and the microphone really turns off."
+    tl.to("#co-bubble", { opacity: 0, duration: 0.25 }, 10.0);
+    dimRow("#co-r4", 10.1); lightRow("#co-r5", 10.14); tap(10.3); swap("#co-f5", 10.6);
+    tl.fromTo("#co-off", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 12.2);
+    tl.to([".co-row", "#co-lens", "#co-head", "#co-honest", "#co-off"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 15.0);
+    window.__timelines["control"] = tl;
+  </script>
+</template>
