@@ -1,0 +1,1718 @@
+{
+ "total": 166.5,
+ "scenes": [
+  {
+   "id": "open",
+   "start": 0.0,
+   "duration": 22.0,
+   "vo": "s01",
+   "vo_start": 3.2,
+   "vo_duration": 15.893
+  },
+  {
+   "id": "oldway",
+   "start": 22.0,
+   "duration": 12.5,
+   "vo": "s02",
+   "vo_start": 23.2,
+   "vo_duration": 8.619
+  },
+  {
+   "id": "title",
+   "start": 34.5,
+   "duration": 10.5,
+   "vo": "s03",
+   "vo_start": 37.5,
+   "vo_duration": 5.781
+  },
+  {
+   "id": "glasses",
+   "start": 45.0,
+   "duration": 14.5,
+   "vo": "s04",
+   "vo_start": 46.0,
+   "vo_duration": 11.136
+  },
+  {
+   "id": "cue",
+   "start": 59.5,
+   "duration": 13.0,
+   "vo": "s05",
+   "vo_start": 60.5,
+   "vo_duration": 9.579
+  },
+  {
+   "id": "flow",
+   "start": 72.5,
+   "duration": 15.0,
+   "vo": "s06",
+   "vo_start": 73.5,
+   "vo_duration": 11.797
+  },
+  {
+   "id": "unknown",
+   "start": 87.5,
+   "duration": 15.5,
+   "vo": "s07",
+   "vo_start": 88.5,
+   "vo_duration": 12.245
+  },
+  {
+   "id": "control",
+   "start": 103.0,
+   "duration": 15.5,
+   "vo": "s08",
+   "vo_start": 104.0,
+   "vo_duration": 12.437
+  },
+  {
+   "id": "trust",
+   "start": 118.5,
+   "duration": 12.5,
+   "vo": "s09",
+   "vo_start": 119.5,
+   "vo_duration": 9.685
+  },
+  {
+   "id": "review",
+   "start": 131.0,
+   "duration": 9.5,
+   "vo": "s10",
+   "vo_start": 132.0,
+   "vo_duration": 6.549
+  },
+  {
+   "id": "proof",
+   "start": 140.5,
+   "duration": 12.0,
+   "vo": "s11",
+   "vo_start": 141.5,
+   "vo_duration": 9.813
+  },
+  {
+   "id": "close",
+   "start": 152.5,
+   "duration": 14.0,
+   "vo": "s12",
+   "vo_start": 153.7,
+   "vo_duration": 7.872
+  }
+ ],
+ "captions": [
+  {
+   "text": "Abu Dhabi.",
+   "start": 3.15,
+   "end": 3.92
+  },
+  {
+   "text": "A hospital consultation.",
+   "start": 4.17,
+   "end": 5.64
+  },
+  {
+   "text": "A doctor speaks,",
+   "start": 6.19,
+   "end": 7.28
+  },
+  {
+   "text": "a patient listens…",
+   "start": 7.51,
+   "end": 8.46
+  },
+  {
+   "text": "and in between,",
+   "start": 8.93,
+   "end": 9.92
+  },
+  {
+   "text": "an interpreter carries every single word.",
+   "start": 10.01,
+   "end": 12.5
+  },
+  {
+   "text": "Then a word arrives that they've",
+   "start": 12.87,
+   "end": 14.39
+  },
+  {
+   "text": "never heard.",
+   "start": 14.41,
+   "end": 15.22
+  },
+  {
+   "text": "Cholecystectomy.",
+   "start": 15.85,
+   "end": 16.68
+  },
+  {
+   "text": "And they have about a second",
+   "start": 17.07,
+   "end": 18.07
+  },
+  {
+   "text": "to get it right.",
+   "start": 18.09,
+   "end": 18.98
+  },
+  {
+   "text": "Look down at a phone,",
+   "start": 23.15,
+   "end": 24.4
+  },
+  {
+   "text": "and the next sentence is already",
+   "start": 24.59,
+   "end": 26.03
+  },
+  {
+   "text": "gone.",
+   "start": 26.05,
+   "end": 26.62
+  },
+  {
+   "text": "In a clinic,",
+   "start": 27.25,
+   "end": 27.69
+  },
+  {
+   "text": "or a courtroom,",
+   "start": 27.71,
+   "end": 28.92
+  },
+  {
+   "text": "one missed word can change what",
+   "start": 29.17,
+   "end": 30.71
+  },
+  {
+   "text": "someone agrees to.",
+   "start": 30.73,
+   "end": 31.76
+  },
+  {
+   "text": "So we built COURTCUE.",
+   "start": 37.45,
+   "end": 38.42
+  },
+  {
+   "text": "Terminology cues for interpreters,",
+   "start": 39.59,
+   "end": 41.19
+  },
+  {
+   "text": "on Even Realities G2.",
+   "start": 41.21,
+   "end": 43.18
+  },
+  {
+   "text": "The glasses listen through their own",
+   "start": 45.95,
+   "end": 47.65
+  },
+  {
+   "text": "microphones, only after the interpreter taps",
+   "start": 47.67,
+   "end": 50.59
+  },
+  {
+   "text": "start.",
+   "start": 50.61,
+   "end": 51.24
+  },
+  {
+   "text": "COURTCUE finds the specialist terms,",
+   "start": 52.03,
+   "end": 53.85
+  },
+  {
+   "text": "and places one quiet card in",
+   "start": 53.87,
+   "end": 56.11
+  },
+  {
+   "text": "their line of sight.",
+   "start": 56.13,
+   "end": 57.02
+  },
+  {
+   "text": "The term.",
+   "start": 60.45,
+   "end": 61.1
+  },
+  {
+   "text": "Its Arabic equivalent,",
+   "start": 61.39,
+   "end": 62.68
+  },
+  {
+   "text": "drawn right on the lens.",
+   "start": 62.73,
+   "end": 64.22
+  },
+  {
+   "text": "And five words that explain it.",
+   "start": 64.53,
+   "end": 66.64
+  },
+  {
+   "text": "Often there, before the doctor has",
+   "start": 66.83,
+   "end": 68.51
+  },
+  {
+   "text": "even finished the sentence.",
+   "start": 68.53,
+   "end": 69.82
+  },
+  {
+   "text": "One card at a time.",
+   "start": 73.45,
+   "end": 74.84
+  },
+  {
+   "text": "Abbreviations, expanded.",
+   "start": 75.29,
+   "end": 77.06
+  },
+  {
+   "text": "Repeats stay quiet.",
+   "start": 77.55,
+   "end": 78.76
+  },
+  {
+   "text": "And when a word has two",
+   "start": 79.29,
+   "end": 80.21
+  },
+  {
+   "text": "meanings, like discharge,",
+   "start": 80.23,
+   "end": 81.68
+  },
+  {
+   "text": "COURTCUE reads the sentence around it,",
+   "start": 82.05,
+   "end": 83.91
+  },
+  {
+   "text": "and picks the right one.",
+   "start": 83.93,
+   "end": 85.24
+  },
+  {
+   "text": "When a term isn't in the",
+   "start": 88.45,
+   "end": 89.45
+  },
+  {
+   "text": "glossary, Claude explains it in a",
+   "start": 89.47,
+   "end": 91.53
+  },
+  {
+   "text": "few words, clearly marked unverified.",
+   "start": 91.55,
+   "end": 94.1
+  },
+  {
+   "text": "And if even Claude isn't sure,",
+   "start": 94.73,
+   "end": 96.34
+  },
+  {
+   "text": "the card simply says so.",
+   "start": 96.49,
+   "end": 97.96
+  },
+  {
+   "text": "COURTCUE never invents a definition.",
+   "start": 98.61,
+   "end": 100.48
+  },
+  {
+   "text": "Everything happens on the glasses.",
+   "start": 103.95,
+   "end": 105.76
+  },
+  {
+   "text": "Tap for details.",
+   "start": 106.45,
+   "end": 107.32
+  },
+  {
+   "text": "Swipe for history.",
+   "start": 107.91,
+   "end": 108.78
+  },
+  {
+   "text": "Use the ring,",
+   "start": 109.23,
+   "end": 109.83
+  },
+  {
+   "text": "or just say:",
+   "start": 109.85,
+   "end": 110.92
+  },
+  {
+   "text": "“COURTCUE, save this term.”",
+   "start": 111.19,
+   "end": 112.72
+  },
+  {
+   "text": "A long press pauses,",
+   "start": 113.09,
+   "end": 114.21
+  },
+  {
+   "text": "and the microphone really turns off.",
+   "start": 114.23,
+   "end": 116.34
+  },
+  {
+   "text": "No audio is stored.",
+   "start": 119.45,
+   "end": 120.9
+  },
+  {
+   "text": "No transcript is stored.",
+   "start": 121.35,
+   "end": 122.76
+  },
+  {
+   "text": "The listening light only shines when",
+   "start": 123.23,
+   "end": 125.17
+  },
+  {
+   "text": "sound is really arriving,",
+   "start": 125.19,
+   "end": 126.78
+  },
+  {
+   "text": "and every card shows where it",
+   "start": 126.97,
+   "end": 128.47
+  },
+  {
+   "text": "came from.",
+   "start": 128.49,
+   "end": 129.12
+  },
+  {
+   "text": "After the session,",
+   "start": 131.95,
+   "end": 132.94
+  },
+  {
+   "text": "unknown terms become verified glossary entries.",
+   "start": 133.23,
+   "end": 136.1
+  },
+  {
+   "text": "Next time, they're simply known.",
+   "start": 136.69,
+   "end": 138.4
+  },
+  {
+   "text": "28 of 29 terms caught,",
+   "start": 141.45,
+   "end": 143.55
+  },
+  {
+   "text": "through real speech recognition.",
+   "start": 143.57,
+   "end": 145.76
+  },
+  {
+   "text": "81 automated tests.",
+   "start": 146.27,
+   "end": 148.2
+  },
+  {
+   "text": "Verified in the official Even Hub",
+   "start": 148.57,
+   "end": 150.45
+  },
+  {
+   "text": "simulator.",
+   "start": 150.47,
+   "end": 151.02
+  },
+  {
+   "text": "COURTCUE doesn't replace interpreters.",
+   "start": 153.65,
+   "end": 156.04
+  },
+  {
+   "text": "It gives them the right word,",
+   "start": 156.35,
+   "end": 157.57
+  },
+  {
+   "text": "at the exact moment they need",
+   "start": 157.59,
+   "end": 159.33
+  },
+  {
+   "text": "it…",
+   "start": 159.35,
+   "end": 159.87
+  },
+  {
+   "text": "without ever looking away.",
+   "start": 159.89,
+   "end": 161.38
+  }
+ ],
+ "anchors": {
+  "open": [
+   [
+    "Abu",
+    3.2
+   ],
+   [
+    "Dhabi.",
+    3.46
+   ],
+   [
+    "A",
+    4.22
+   ],
+   [
+    "hospital",
+    4.34
+   ],
+   [
+    "consultation.",
+    4.84
+   ],
+   [
+    "A",
+    6.24
+   ],
+   [
+    "doctor",
+    6.36
+   ],
+   [
+    "speaks,",
+    6.72
+   ],
+   [
+    "a",
+    7.56
+   ],
+   [
+    "patient",
+    7.6
+   ],
+   [
+    "listens…",
+    7.96
+   ],
+   [
+    "and",
+    8.98
+   ],
+   [
+    "in",
+    9.26
+   ],
+   [
+    "between,",
+    9.4
+   ],
+   [
+    "an",
+    10.06
+   ],
+   [
+    "interpreter",
+    10.16
+   ],
+   [
+    "carries",
+    10.68
+   ],
+   [
+    "every",
+    11.2
+   ],
+   [
+    "single",
+    11.62
+   ],
+   [
+    "word.",
+    11.98
+   ],
+   [
+    "Then",
+    12.92
+   ],
+   [
+    "a",
+    13.06
+   ],
+   [
+    "word",
+    13.2
+   ],
+   [
+    "arrives",
+    13.44
+   ],
+   [
+    "that",
+    13.92
+   ],
+   [
+    "they've",
+    14.2
+   ],
+   [
+    "never",
+    14.46
+   ],
+   [
+    "heard.",
+    14.68
+   ],
+   [
+    "Cholecystectomy.",
+    15.9
+   ],
+   [
+    "And",
+    17.12
+   ],
+   [
+    "they",
+    17.28
+   ],
+   [
+    "have",
+    17.4
+   ],
+   [
+    "about",
+    17.58
+   ],
+   [
+    "a",
+    17.76
+   ],
+   [
+    "second",
+    17.9
+   ],
+   [
+    "to",
+    18.14
+   ],
+   [
+    "get",
+    18.38
+   ],
+   [
+    "it",
+    18.5
+   ],
+   [
+    "right.",
+    18.64
+   ]
+  ],
+  "oldway": [
+   [
+    "Look",
+    1.2
+   ],
+   [
+    "down",
+    1.42
+   ],
+   [
+    "at",
+    1.7
+   ],
+   [
+    "a",
+    1.86
+   ],
+   [
+    "phone,",
+    2.0
+   ],
+   [
+    "and",
+    2.64
+   ],
+   [
+    "the",
+    2.82
+   ],
+   [
+    "next",
+    2.9
+   ],
+   [
+    "sentence",
+    3.1
+   ],
+   [
+    "is",
+    3.5
+   ],
+   [
+    "already",
+    3.78
+   ],
+   [
+    "gone.",
+    4.1
+   ],
+   [
+    "In",
+    5.3
+   ],
+   [
+    "a",
+    5.4
+   ],
+   [
+    "clinic,",
+    5.54
+   ],
+   [
+    "or",
+    5.76
+   ],
+   [
+    "a",
+    6.16
+   ],
+   [
+    "courtroom,",
+    6.32
+   ],
+   [
+    "one",
+    7.22
+   ],
+   [
+    "missed",
+    7.46
+   ],
+   [
+    "word",
+    7.7
+   ],
+   [
+    "can",
+    7.98
+   ],
+   [
+    "change",
+    8.22
+   ],
+   [
+    "what",
+    8.54
+   ],
+   [
+    "someone",
+    8.78
+   ],
+   [
+    "agrees",
+    9.04
+   ],
+   [
+    "to.",
+    9.32
+   ]
+  ],
+  "title": [
+   [
+    "So",
+    3.0
+   ],
+   [
+    "we",
+    3.18
+   ],
+   [
+    "built",
+    3.3
+   ],
+   [
+    "COURTCUE.",
+    3.54
+   ],
+   [
+    "Terminology",
+    5.14
+   ],
+   [
+    "cues",
+    5.14
+   ],
+   [
+    "for",
+    5.7
+   ],
+   [
+    "interpreters,",
+    6.02
+   ],
+   [
+    "on",
+    6.76
+   ],
+   [
+    "Even",
+    7.12
+   ],
+   [
+    "Realities",
+    7.42
+   ],
+   [
+    "G2.",
+    8.1
+   ]
+  ],
+  "glasses": [
+   [
+    "The",
+    1.0
+   ],
+   [
+    "glasses",
+    1.12
+   ],
+   [
+    "listen",
+    1.48
+   ],
+   [
+    "through",
+    1.96
+   ],
+   [
+    "their",
+    2.32
+   ],
+   [
+    "own",
+    2.48
+   ],
+   [
+    "microphones,",
+    2.72
+   ],
+   [
+    "only",
+    3.34
+   ],
+   [
+    "after",
+    4.22
+   ],
+   [
+    "the",
+    4.64
+   ],
+   [
+    "interpreter",
+    4.84
+   ],
+   [
+    "taps",
+    5.3
+   ],
+   [
+    "start.",
+    5.66
+   ],
+   [
+    "COURTCUE",
+    7.08
+   ],
+   [
+    "finds",
+    7.3
+   ],
+   [
+    "the",
+    7.7
+   ],
+   [
+    "specialist",
+    7.92
+   ],
+   [
+    "terms,",
+    8.34
+   ],
+   [
+    "and",
+    8.92
+   ],
+   [
+    "places",
+    9.44
+   ],
+   [
+    "one",
+    9.72
+   ],
+   [
+    "quiet",
+    10.08
+   ],
+   [
+    "card",
+    10.54
+   ],
+   [
+    "in",
+    10.9
+   ],
+   [
+    "their",
+    11.18
+   ],
+   [
+    "line",
+    11.3
+   ],
+   [
+    "of",
+    11.52
+   ],
+   [
+    "sight.",
+    11.66
+   ]
+  ],
+  "cue": [
+   [
+    "The",
+    1.0
+   ],
+   [
+    "term.",
+    1.12
+   ],
+   [
+    "Its",
+    1.94
+   ],
+   [
+    "Arabic",
+    2.12
+   ],
+   [
+    "equivalent,",
+    2.52
+   ],
+   [
+    "drawn",
+    3.28
+   ],
+   [
+    "right",
+    3.54
+   ],
+   [
+    "on",
+    3.94
+   ],
+   [
+    "the",
+    4.14
+   ],
+   [
+    "lens.",
+    4.26
+   ],
+   [
+    "And",
+    5.08
+   ],
+   [
+    "five",
+    5.3
+   ],
+   [
+    "words",
+    5.66
+   ],
+   [
+    "that",
+    6.0
+   ],
+   [
+    "explain",
+    6.24
+   ],
+   [
+    "it.",
+    6.66
+   ],
+   [
+    "Often",
+    7.38
+   ],
+   [
+    "there,",
+    7.64
+   ],
+   [
+    "before",
+    8.02
+   ],
+   [
+    "the",
+    8.36
+   ],
+   [
+    "doctor",
+    8.52
+   ],
+   [
+    "has",
+    8.84
+   ],
+   [
+    "even",
+    9.08
+   ],
+   [
+    "finished",
+    9.38
+   ],
+   [
+    "the",
+    9.7
+   ],
+   [
+    "sentence.",
+    9.92
+   ]
+  ],
+  "flow": [
+   [
+    "One",
+    1.0
+   ],
+   [
+    "card",
+    1.24
+   ],
+   [
+    "at",
+    1.56
+   ],
+   [
+    "a",
+    1.72
+   ],
+   [
+    "time.",
+    1.84
+   ],
+   [
+    "Abbreviations,",
+    2.84
+   ],
+   [
+    "expanded.",
+    3.72
+   ],
+   [
+    "Repeats",
+    5.1
+   ],
+   [
+    "stay",
+    5.4
+   ],
+   [
+    "quiet.",
+    5.74
+   ],
+   [
+    "And",
+    6.84
+   ],
+   [
+    "when",
+    6.92
+   ],
+   [
+    "a",
+    7.0
+   ],
+   [
+    "word",
+    7.1
+   ],
+   [
+    "has",
+    7.28
+   ],
+   [
+    "two",
+    7.56
+   ],
+   [
+    "meanings,",
+    7.78
+   ],
+   [
+    "like",
+    8.12
+   ],
+   [
+    "discharge,",
+    8.5
+   ],
+   [
+    "COURTCUE",
+    9.6
+   ],
+   [
+    "reads",
+    10.0
+   ],
+   [
+    "the",
+    10.32
+   ],
+   [
+    "sentence",
+    10.58
+   ],
+   [
+    "around",
+    10.84
+   ],
+   [
+    "it,",
+    11.22
+   ],
+   [
+    "and",
+    11.48
+   ],
+   [
+    "picks",
+    11.78
+   ],
+   [
+    "the",
+    11.98
+   ],
+   [
+    "right",
+    12.22
+   ],
+   [
+    "one.",
+    12.38
+   ]
+  ],
+  "unknown": [
+   [
+    "When",
+    1.0
+   ],
+   [
+    "a",
+    1.14
+   ],
+   [
+    "term",
+    1.26
+   ],
+   [
+    "isn't",
+    1.48
+   ],
+   [
+    "in",
+    1.78
+   ],
+   [
+    "the",
+    1.92
+   ],
+   [
+    "glossary,",
+    2.02
+   ],
+   [
+    "Claude",
+    3.08
+   ],
+   [
+    "explains",
+    3.1
+   ],
+   [
+    "it",
+    3.58
+   ],
+   [
+    "in",
+    3.86
+   ],
+   [
+    "a",
+    4.0
+   ],
+   [
+    "few",
+    4.1
+   ],
+   [
+    "words,",
+    4.26
+   ],
+   [
+    "clearly",
+    5.16
+   ],
+   [
+    "marked",
+    5.4
+   ],
+   [
+    "unverified.",
+    5.86
+   ],
+   [
+    "And",
+    7.28
+   ],
+   [
+    "if",
+    7.38
+   ],
+   [
+    "even",
+    7.5
+   ],
+   [
+    "Claude",
+    7.78
+   ],
+   [
+    "isn't",
+    8.1
+   ],
+   [
+    "sure,",
+    8.44
+   ],
+   [
+    "the",
+    9.04
+   ],
+   [
+    "card",
+    9.12
+   ],
+   [
+    "simply",
+    9.38
+   ],
+   [
+    "says",
+    9.72
+   ],
+   [
+    "so.",
+    10.0
+   ],
+   [
+    "COURTCUE",
+    11.16
+   ],
+   [
+    "never",
+    11.54
+   ],
+   [
+    "invents",
+    11.86
+   ],
+   [
+    "a",
+    12.38
+   ],
+   [
+    "definition.",
+    12.5
+   ]
+  ],
+  "control": [
+   [
+    "Everything",
+    1.0
+   ],
+   [
+    "happens",
+    1.4
+   ],
+   [
+    "on",
+    1.78
+   ],
+   [
+    "the",
+    2.08
+   ],
+   [
+    "glasses.",
+    2.2
+   ],
+   [
+    "Tap",
+    3.5
+   ],
+   [
+    "for",
+    3.5
+   ],
+   [
+    "details.",
+    3.74
+   ],
+   [
+    "Swipe",
+    4.96
+   ],
+   [
+    "for",
+    5.06
+   ],
+   [
+    "history.",
+    5.28
+   ],
+   [
+    "Use",
+    6.28
+   ],
+   [
+    "the",
+    6.44
+   ],
+   [
+    "ring,",
+    6.64
+   ],
+   [
+    "or",
+    6.9
+   ],
+   [
+    "just",
+    7.22
+   ],
+   [
+    "say:",
+    7.46
+   ],
+   [
+    "“COURTCUE,",
+    8.24
+   ],
+   [
+    "save",
+    8.36
+   ],
+   [
+    "this",
+    9.0
+   ],
+   [
+    "term.”",
+    9.26
+   ],
+   [
+    "A",
+    10.14
+   ],
+   [
+    "long",
+    10.26
+   ],
+   [
+    "press",
+    10.54
+   ],
+   [
+    "pauses,",
+    10.8
+   ],
+   [
+    "and",
+    11.28
+   ],
+   [
+    "the",
+    11.64
+   ],
+   [
+    "microphone",
+    11.74
+   ],
+   [
+    "really",
+    12.2
+   ],
+   [
+    "turns",
+    12.6
+   ],
+   [
+    "off.",
+    12.92
+   ]
+  ],
+  "trust": [
+   [
+    "No",
+    1.0
+   ],
+   [
+    "audio",
+    1.28
+   ],
+   [
+    "is",
+    1.7
+   ],
+   [
+    "stored.",
+    1.92
+   ],
+   [
+    "No",
+    2.9
+   ],
+   [
+    "transcript",
+    3.04
+   ],
+   [
+    "is",
+    3.5
+   ],
+   [
+    "stored.",
+    3.8
+   ],
+   [
+    "The",
+    4.78
+   ],
+   [
+    "listening",
+    4.9
+   ],
+   [
+    "light",
+    5.18
+   ],
+   [
+    "only",
+    5.52
+   ],
+   [
+    "shines",
+    5.94
+   ],
+   [
+    "when",
+    6.38
+   ],
+   [
+    "sound",
+    6.74
+   ],
+   [
+    "is",
+    7.1
+   ],
+   [
+    "really",
+    7.32
+   ],
+   [
+    "arriving,",
+    7.6
+   ],
+   [
+    "and",
+    8.52
+   ],
+   [
+    "every",
+    8.7
+   ],
+   [
+    "card",
+    9.0
+   ],
+   [
+    "shows",
+    9.3
+   ],
+   [
+    "where",
+    9.62
+   ],
+   [
+    "it",
+    9.92
+   ],
+   [
+    "came",
+    10.04
+   ],
+   [
+    "from.",
+    10.22
+   ]
+  ],
+  "review": [
+   [
+    "After",
+    1.0
+   ],
+   [
+    "the",
+    1.28
+   ],
+   [
+    "session,",
+    1.44
+   ],
+   [
+    "unknown",
+    2.28
+   ],
+   [
+    "terms",
+    2.6
+   ],
+   [
+    "become",
+    3.04
+   ],
+   [
+    "verified",
+    3.4
+   ],
+   [
+    "glossary",
+    3.98
+   ],
+   [
+    "entries.",
+    4.58
+   ],
+   [
+    "Next",
+    5.74
+   ],
+   [
+    "time,",
+    5.9
+   ],
+   [
+    "they're",
+    6.52
+   ],
+   [
+    "simply",
+    6.74
+   ],
+   [
+    "known.",
+    6.98
+   ]
+  ],
+  "proof": [
+   [
+    "28",
+    1.0
+   ],
+   [
+    "of",
+    1.56
+   ],
+   [
+    "29",
+    1.8
+   ],
+   [
+    "terms",
+    2.36
+   ],
+   [
+    "caught,",
+    2.76
+   ],
+   [
+    "through",
+    3.12
+   ],
+   [
+    "real",
+    3.72
+   ],
+   [
+    "speech",
+    4.12
+   ],
+   [
+    "recognition.",
+    4.48
+   ],
+   [
+    "81",
+    5.82
+   ],
+   [
+    "automated",
+    6.36
+   ],
+   [
+    "tests.",
+    6.94
+   ],
+   [
+    "Verified",
+    8.12
+   ],
+   [
+    "in",
+    8.48
+   ],
+   [
+    "the",
+    8.86
+   ],
+   [
+    "official",
+    8.98
+   ],
+   [
+    "Even",
+    9.4
+   ],
+   [
+    "Hub",
+    9.75
+   ],
+   [
+    "simulator.",
+    10.02
+   ]
+  ],
+  "close": [
+   [
+    "COURTCUE",
+    1.2
+   ],
+   [
+    "doesn't",
+    1.72
+   ],
+   [
+    "replace",
+    2.1
+   ],
+   [
+    "interpreters.",
+    2.52
+   ],
+   [
+    "It",
+    3.9
+   ],
+   [
+    "gives",
+    3.98
+   ],
+   [
+    "them",
+    4.14
+   ],
+   [
+    "the",
+    4.38
+   ],
+   [
+    "right",
+    4.52
+   ],
+   [
+    "word,",
+    4.76
+   ],
+   [
+    "at",
+    5.14
+   ],
+   [
+    "the",
+    5.56
+   ],
+   [
+    "exact",
+    5.7
+   ],
+   [
+    "moment",
+    6.06
+   ],
+   [
+    "they",
+    6.4
+   ],
+   [
+    "need",
+    6.68
+   ],
+   [
+    "it…",
+    6.9
+   ],
+   [
+    "without",
+    7.44
+   ],
+   [
+    "ever",
+    7.9
+   ],
+   [
+    "looking",
+    8.22
+   ],
+   [
+    "away.",
+    8.46
+   ]
+  ]
+ }
+}
