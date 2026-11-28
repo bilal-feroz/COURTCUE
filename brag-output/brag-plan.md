@@ -128,3 +128,17 @@ Audio intent: silence, one bell on the mark.
 **Audio summary:** a calm, warm narrator over near-silence, with a handful of soft, motivated sounds where cards land and gestures happen.
 
 Grounding note: every product claim above is in the README/docs (28/29, 81 tests, Sonnet 5.5, never invents, no audio/transcript stored, pause turns the mic off, explicit start). Patient and doctor are fictional; no names appear.
+
+## v2 cut (after review: "make it flow")
+
+Feedback: the first cut had a weak hook, 3–6 s of silence at every scene change, and nothing pulling the viewer forward.
+
+- **Hook (0:00–0:07), cold open.** A flat heartbeat line, then the doctor's own voice: "…the surgeons recommend a laparoscopic *cholecystectomy*". The word slams in from the right, smeared. A one-second counter ticks to zero, the word is gone, and a green lens card flashes for a few frames. The narrator says "Remember this sentence. It's coming back." That leaves an open question the viewer carries into the film.
+- **The one moment (0:58).** The glasses shot pushes into the lens, the card rewinds away, and the same doctor line plays again. This time the card snaps on right after "cholecystectomy" while the doctor is still talking. A real stat from the README shows: 6 of 8 cues landed mid-sentence. Problem and solution use the same sentence.
+- **Inside that second (1:16).** The cue lens shrinks into its place at the end of a pipeline. A packet travels mic → speech recognition → terminology engine → lens, with a dashed branch to Claude for unknown terms only. Every node says what is really there.
+- **Perfect loop.** The last frame is the first frame: the COURTCUE mark folds into the same flat line and gives one heartbeat.
+- **Eye path.** One focal point per beat. Whips move left (forward), callouts point at the lens edge, and match cuts keep the eye on the lens: glasses → lens → anatomy → pipeline.
+- **Smear frames.** `data-motion-blur="on"` on the root smears every fast move at render time. Whip seams smear the outgoing scene left and the next one in from the right. The hook's word slam and the pipeline packet stretch along their path.
+- **Anticipation.** The frame leans back before the slam, the lens edge charges before the card snaps, and swells and risers lead into each reveal.
+- **Never silent.** Cuts follow the voice (L-cuts), so gaps between lines dropped from 3–6 s to under 1 s. A synthesised bed runs underneath: hospital room tone with a distant monitor, then clean air from the title on. Whooshes, ticks, heartbeats, snaps and soft impacts sit on visible actions. Still no music.
+- Length 2:57 (177.0 s), under the 3-minute limit.
