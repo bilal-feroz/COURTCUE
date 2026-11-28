@@ -8,15 +8,20 @@ from sqlalchemy.orm import Session
 
 from ..db import get_db
 from ..live.runtime import _RUNTIMES
-from ..models import Glossary, GlossaryTerm, InterpretingSession, UnknownTerm
+from ..models import DetectedTerm, Glossary, GlossaryTerm, InterpretingSession, UnknownTerm
 from ..schemas import AddToGlossary, UnknownPatch
 from ..services.glossary import reusable_glossary
 
 router = APIRouter(prefix="/api", tags=["review"])
 
 
-def _out(u: UnknownTerm) -> dict:
+def _out(u: UnknownTerm, db: Session) -> dict:
+    # When Claude identified the term, its spelling may differ from what the
+    # recogniser heard ("levitiracetam" → "levetiracetam"); offer it in review.
+    detected = db.get(DetectedTerm, u.detected_term_id) if u.detected_term_id else None
+    ai_term = detected.card.get("term", "") if detected and detected.card.get("kind") == "ai" else ""
     return {
+        "ai_term": ai_term,
         "id": u.id, "session_id": u.session_id, "surface": u.surface, "guessed_category": u.guessed_category,
         "reason": u.reason, "ai_definition": u.ai_definition, "ai_equivalent": u.ai_equivalent,
         "ai_pronunciation": u.ai_pronunciation, "ai_confidence": u.ai_confidence, "ai_model": u.ai_model,
@@ -33,7 +38,7 @@ def list_unknown(session_id: int | None = None, status: str | None = None, db: S
         q = q.where(UnknownTerm.session_id == session_id)
     if status:
         q = q.where(UnknownTerm.status == status)
-    return [_out(u) for u in db.scalars(q).all()]
+    return [_out(u, db) for u in db.scalars(q).all()]
 
 
 @router.patch("/unknown/{unknown_id}")
@@ -44,7 +49,7 @@ def update_unknown(unknown_id: int, body: UnknownPatch, db: Session = Depends(ge
     for k, v in body.model_dump(exclude_unset=True).items():
         setattr(u, k, v)
     db.commit()
-    return _out(u)
+    return _out(u, db)
 
 
 @router.post("/unknown/{unknown_id}/add-to-glossary")
@@ -89,7 +94,7 @@ def add_to_glossary(unknown_id: int, body: AddToGlossary, db: Session = Depends(
     for sid, rt in list(_RUNTIMES.items()):
         if rt.status in ("ready", "ended", "interrupted"):
             _RUNTIMES.pop(sid, None)
-    return {"term_id": t.id, "glossary_id": g.id, "verification": t.verification, "unknown": _out(u)}
+    return {"term_id": t.id, "glossary_id": g.id, "verification": t.verification, "unknown": _out(u, db)}
 
 
 @router.delete("/unknown/{unknown_id}", status_code=204)
