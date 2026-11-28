@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 55% 50% at 72% 55%, rgba(242,193,78,0.09), rgba(7,9,10,0) 70%), #07090A; }
+    .ow-line { position: absolute; left: 192px; width: 860px; font-family: "Inter", sans-serif; font-size: 44px; line-height: 1.25; color: #9AA198; }
+    #ow-l1 { top: 270px; } #ow-l2 { top: 430px; }
+    .ow-strike { position: absolute; left: 192px; height: 4px; background: #F2C14E; transform-origin: 0 50%; }
+    #ow-s1 { top: 330px; width: 820px; } #ow-s2 { top: 490px; width: 700px; }
+    #ow-missed { position: absolute; left: 192px; top: 610px; font-family: "IBM Plex Mono", monospace; font-size: 24px; letter-spacing: 0.22em;
+      color: #F2C14E; border: 2px solid rgba(242,193,78,0.6); border-radius: 8px; padding: 10px 16px; }
+    #ow-phone { position: absolute; left: 1180px; top: 120px; width: 420px; height: 780px; border-radius: 56px; background: #101311;
+      border: 3px solid #2A2F2B; box-shadow: 0 40px 120px rgba(0,0,0,0.7); overflow: hidden; }
+    #ow-notch { position: absolute; left: 150px; top: 18px; width: 120px; height: 26px; border-radius: 14px; background: #050605; }
+    #ow-app { position: absolute; left: 28px; top: 84px; font-family: "Inter", sans-serif; font-size: 20px; color: #9AA198; letter-spacing: 0.08em; }
+    #ow-search { position: absolute; left: 28px; right: 28px; top: 130px; height: 64px; border-radius: 16px; background: #1B1F1C;
+      border: 2px solid #3A403B; font-family: "Inter", sans-serif; font-size: 28px; color: #E8EBE7; padding: 14px 20px; }
+    #ow-search span { opacity: 0; }
+    .ow-bar { position: absolute; left: 28px; height: 22px; border-radius: 11px; background: #1E2320; }
+    #ow-b1 { top: 240px; width: 300px; } #ow-b2 { top: 280px; width: 220px; } #ow-b3 { top: 350px; width: 320px; } #ow-b4 { top: 390px; width: 180px; }
+    #ow-shine { position: absolute; left: 0; top: 230px; width: 140px; height: 200px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.08), rgba(255,255,255,0)); }
+    #ow-searching { position: absolute; left: 28px; top: 470px; font-family: "Inter", sans-serif; font-size: 22px; color: #6F766D; }
+    #ow-big { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: "Oswald", sans-serif; font-weight: 700;
+      font-size: 156px; letter-spacing: 0.04em; color: #F2C14E; }
+    #ow-sub { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-family: "Inter", sans-serif; font-size: 44px; color: #E8EBE7; }
+  </style>
+  <div id="root" data-composition-id="oldway" data-width="1920" data-height="1080">
+    <div id="ow-l1" class="ow-line">“We'll pause the anticoagulant before the operation.”</div>
+    <div id="ow-l2" class="ow-line">“Discharge should be possible on Thursday.”</div>
+    <div id="ow-s1" class="ow-strike"></div><div id="ow-s2" class="ow-strike"></div>
+    <div id="ow-missed">2 SENTENCES MISSED</div>
+    <div id="ow-phone">
+      <div id="ow-notch"></div>
+      <div id="ow-app">GLOSSARY SEARCH</div>
+      <div id="ow-search"><span>c</span><span>h</span><span>o</span><span>l</span><span>e</span><span>…</span></div>
+      <div id="ow-b1" class="ow-bar"></div><div id="ow-b2" class="ow-bar"></div><div id="ow-b3" class="ow-bar"></div><div id="ow-b4" class="ow-bar"></div>
+      <div id="ow-shine" data-layout-allow-overflow></div>
+      <div id="ow-searching">Searching…</div>
+    </div>
+    <div id="ow-big">ONE MISSED WORD</div>
+    <div id="ow-sub">can change what someone agrees to.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The doctor keeps talking while the interpreter looks down.
+    tl.fromTo("#ow-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.4);
+    tl.fromTo("#ow-l2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.2);
+    // "Look down at a phone"
+    tl.fromTo("#ow-phone", { y: 760 }, { y: 0, duration: 0.9, ease: "expo.out" }, 1.1);
+    tl.fromTo("#ow-search span", { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.12 }, 1.5);
+    tl.fromTo("#ow-shine", { x: -160 }, { x: 460, duration: 1.1, ease: "power1.inOut", repeat: 2 }, 1.9);
+    // "…the next sentence is already gone."
+    tl.fromTo(["#ow-s1", "#ow-s2"], { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out", stagger: 0.15 }, 3.75);
+    tl.to(["#ow-l1", "#ow-l2"], { opacity: 0.25, filter: "blur(3px)", duration: 0.5, ease: "power2.inOut" }, 3.9);
+    tl.fromTo("#ow-missed", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 4.25);
+    // "One missed word can change what someone agrees to."
+    tl.to(["#ow-l1", "#ow-l2", "#ow-s1", "#ow-s2", "#ow-missed"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 6.7);
+    tl.to("#ow-phone", { y: 1000, opacity: 0, duration: 0.55, ease: "power3.in" }, 6.75);
+    tl.fromTo("#ow-big", { opacity: 0, scale: 1.1, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 7.2);
+    tl.fromTo("#ow-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 8.2);
+    tl.to(["#ow-big", "#ow-sub"], { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 12.1);
+    window.__timelines["oldway"] = tl;
+  </script>
+</template>
