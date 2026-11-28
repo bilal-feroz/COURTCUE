@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 60% 45% at 50% 78%, rgba(242,193,78,0.10), rgba(7,9,10,0) 70%), #07090A; }
+    #open-ecg { position: absolute; left: 0; top: 420px; width: 1920px; height: 240px; }
+    #open-ecg path { fill: none; stroke: #8E968C; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .open-kicker { position: absolute; left: 192px; font-family: "IBM Plex Mono", monospace; font-size: 22px; letter-spacing: 0.32em; color: #9AA198; }
+    #open-k1 { top: 160px; } #open-k2 { top: 204px; font-size: 22px; letter-spacing: 0.22em; color: #9AA198; }
+    .open-chapter { position: absolute; left: 0; right: 0; text-align: center; font-family: "Oswald", sans-serif; font-weight: 500;
+      color: #E8EBE7; letter-spacing: 0.12em; }
+    #open-t1 { top: 330px; font-size: 150px; }
+    #open-t2 { top: 540px; font-size: 54px; letter-spacing: 0.28em; color: #9AA198; }
+    #open-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .open-fig path, .open-fig circle { fill: #0E1110; stroke: #6F766D; stroke-width: 2.5; }
+    .open-label { position: absolute; width: 360px; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 22px;
+      letter-spacing: 0.3em; color: #9AA198; top: 860px; }
+    #open-l-doc { left: 380px; } #open-l-int { left: 780px; top: 880px; } #open-l-pat { left: 1180px; }
+    .open-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #E8EBE7; top: 600px; left: 0; opacity: 0; }
+    #open-sentence { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font-family: "Inter", sans-serif;
+      font-size: 44px; color: #6F766D; }
+    #open-sentence span { display: inline-block; margin: 0 0.12em; }
+    #open-word { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "Oswald", sans-serif;
+      font-weight: 700; font-size: 128px; letter-spacing: 0.04em; color: #F2C14E; }
+    #open-q { position: absolute; left: 930px; top: 452px; width: 60px; text-align: center; font-family: "Oswald", sans-serif;
+      font-weight: 700; font-size: 84px; color: #F2C14E; }
+    #open-ring { position: absolute; left: 870px; top: 520px; width: 180px; height: 180px; }
+    #open-ring circle { fill: none; stroke: #F2C14E; stroke-width: 4; stroke-linecap: round; }
+    #open-count { position: absolute; left: 1080px; top: 580px; font-family: "IBM Plex Mono", monospace; font-size: 34px; color: #F2C14E; }
+    #open-black { position: absolute; inset: 0; background: #000; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="open" data-width="1920" data-height="1080">
+    <svg id="open-ecg" viewBox="0 0 1920 240"><path id="open-ecg-path" pathLength="100"
+      d="M0,120 L640,120 L690,120 L712,96 L734,120 L770,120 L792,30 L818,210 L842,120 L900,120 L930,104 L960,120 L1920,120" stroke-dasharray="100 120" stroke-dashoffset="100"/></svg>
+    <div id="open-k1" class="open-kicker">ABU DHABI · 09:14</div>
+    <div id="open-k2" class="open-kicker">CARDIOLOGY &amp; SURGERY CONSULTATION</div>
+    <div id="open-t1" class="open-chapter">ABU DHABI</div>
+    <div id="open-t2" class="open-chapter">A HOSPITAL CONSULTATION</div>
+
+    <svg id="open-stage" viewBox="0 0 1920 1080">
+      <g id="open-doc" class="open-fig"><circle cx="560" cy="600" r="50"/><path d="M430,840 Q430,690 560,676 Q690,690 690,840 Z"/></g>
+      <g id="open-pat" class="open-fig"><circle cx="1360" cy="600" r="50"/><path d="M1230,840 Q1230,690 1360,676 Q1490,690 1490,840 Z"/></g>
+      <g id="open-int" class="open-fig"><circle cx="960" cy="610" r="54"/><path d="M820,860 Q820,700 960,686 Q1100,700 1100,860 Z"/></g>
+    </svg>
+    <div id="open-l-doc" class="open-label">DOCTOR</div>
+    <div id="open-l-int" class="open-label">INTERPRETER</div>
+    <div id="open-l-pat" class="open-label">PATIENT</div>
+    <div id="open-d1" class="open-dot"></div><div id="open-d2" class="open-dot"></div><div id="open-d3" class="open-dot"></div>
+    <div id="open-d4" class="open-dot"></div><div id="open-d5" class="open-dot"></div><div id="open-d6" class="open-dot"></div>
+
+    <div id="open-sentence"><span>“…and</span><span>the</span><span>surgeons</span><span>recommend</span><span>a</span><span>laparoscopic</span></div>
+    <div id="open-word">CHOLECYSTECTOMY</div>
+    <div id="open-q">?</div>
+    <svg id="open-ring" viewBox="0 0 180 180"><circle id="open-ring-c" cx="90" cy="90" r="80" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="0" transform="rotate(-90 90 90)"/></svg>
+    <div id="open-count">1.0 s</div>
+    <div id="open-black"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, d = 0.5) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "expo.out" }, t);
+    const blurOut = (sel, t, d = 0.25) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+
+    // Hook: a heartbeat draws across the dark, then the place and time.
+    tl.fromTo("#open-ecg-path", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 2.6, ease: "none" }, 0.1);
+    tl.fromTo("#open-ecg-path", { stroke: "#8E968C" }, { stroke: "#E8EBE7", duration: 0.15, yoyo: true, repeat: 1 }, 1.45);
+    blurIn("#open-k1", 0.9);
+    blurIn("#open-k2", 1.3);
+    // "Abu Dhabi. A hospital consultation."
+    tl.to("#open-ecg", { opacity: 0.18, duration: 0.6, ease: "power2.inOut" }, 3.0);
+    tl.fromTo("#open-t1", { opacity: 0, scale: 1.12, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.0, ease: "expo.out" }, 3.15);
+    blurIn("#open-t2", 4.25, 0.6);
+    blurOut(["#open-t1", "#open-t2", "#open-k1", "#open-k2"], 5.7, 0.35);
+    tl.to("#open-ecg", { opacity: 0, duration: 0.4 }, 5.7);
+
+    // The three people, lit as the voice names them.
+    tl.fromTo(["#open-doc", "#open-pat", "#open-int"], { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out", stagger: 0.12 }, 5.9);
+    tl.fromTo(["#open-l-doc", "#open-l-pat", "#open-l-int"], { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.12 }, 6.1);
+    tl.to("#open-doc path, #open-doc circle", { stroke: "#E8EBE7", duration: 0.3 }, 6.36);
+    tl.to("#open-pat path, #open-pat circle", { stroke: "#E8EBE7", duration: 0.3 }, 7.6);
+    tl.to("#open-int path, #open-int circle", { stroke: "#E8EBE7", strokeWidth: 3.5, duration: 0.3 }, 10.16);
+    tl.to("#open-l-int", { color: "#E8EBE7", duration: 0.3 }, 10.16);
+    // Words travel doctor → interpreter → patient ("carries every single word").
+    ["#open-d1", "#open-d2", "#open-d3", "#open-d4", "#open-d5", "#open-d6"].forEach((d, i) => {
+      const t0 = 9.3 + i * 0.42;
+      tl.fromTo(d, { x: 610, y: 0, opacity: 0 }, { x: 900, opacity: 1, duration: 0.7, ease: "power1.inOut" }, t0);
+      tl.to(d, { x: 1300, duration: 0.8, ease: "power1.inOut" }, t0 + 0.75);
+      tl.to(d, { opacity: 0, duration: 0.2 }, t0 + 1.4);
+    });
+
+    // The doctor's sentence assembles… and stalls on one word.
+    tl.fromTo("#open-sentence span", { opacity: 0, filter: "blur(6px)", color: "#3D433E" }, { opacity: 1, filter: "blur(0px)", color: "#9AA198", duration: 0.16, stagger: 0.09, ease: "power2.out" }, 12.9);
+    tl.fromTo("#open-word", { opacity: 0, filter: "blur(14px)", scale: 1.18 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.9, ease: "expo.out" }, 15.8);
+    tl.fromTo("#open-word", { x: 0 }, { keyframes: [{ x: -6, duration: 0.05 }, { x: 5, duration: 0.05 }, { x: -3, duration: 0.05 }, { x: 0, duration: 0.05 }] }, 16.75);
+    blurIn("#open-q", 14.5, 0.4);
+    tl.to("#open-int path, #open-int circle", { stroke: "#F2C14E", duration: 0.3 }, 14.5);
+    // "…about a second to get it right."
+    tl.fromTo("#open-ring", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 17.45);
+    tl.fromTo("#open-count", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 17.45);
+    tl.fromTo("#open-ring-c", { strokeDashoffset: 0 }, { strokeDashoffset: 100, duration: 1.0, ease: "none" }, 17.6);
+    const counter = { v: 1.0 };
+    tl.fromTo(counter, { v: 1.0 }, { v: 0.0, duration: 1.0, ease: "none", onUpdate: () => {
+      document.querySelector("#open-count").textContent = `${counter.v.toFixed(1)} s`;
+    } }, 17.6);
+    tl.to(["#open-sentence", "#open-doc", "#open-pat", "#open-l-doc", "#open-l-pat"], { opacity: 0.25, duration: 0.8, ease: "power2.inOut" }, 18.8);
+    // Dip to black.
+    tl.fromTo("#open-black", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.in" }, 21.3);
+    window.__timelines["open"] = tl;
+  </script>
+</template>
