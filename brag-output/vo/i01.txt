@@ -1,0 +1,1 @@
+Inside that second: the glasses stream their own audio. Speech recognition guesses fast, then checks carefully. The engine matches the glossary, even half-heard words. Only unknown terms reach Claude.
