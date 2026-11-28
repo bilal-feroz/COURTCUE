@@ -111,7 +111,10 @@ def groups(words: list[str], times: list[tuple[float, float]]) -> list[dict]:
         end_sentence = bool(re.search(r"[.!?…:”]$", w))
         pause = i + 1 < len(words) and times[i + 1][0] - times[i][1] >= 0.15
         comma = w.endswith(",")
-        if end_sentence or len(cur) >= 6 or (comma and len(cur) >= 3) or (pause and len(cur) >= 3):
+        # Never leave a sentence's last word or two alone on a line of their own.
+        ends_soon = any(re.search(r"[.!?…:”]$", words[j]) for j in range(i + 1, min(i + 3, len(words))))
+        full = len(cur) >= 6 and not (ends_soon and len(cur) < 8)
+        if end_sentence or full or (comma and len(cur) >= 3) or (pause and len(cur) >= 3):
             out.append(cur)
             cur = []
     if cur:
