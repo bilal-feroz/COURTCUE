@@ -30,30 +30,38 @@ export function oneLine(text: string, maxPx: number): string {
   return pxTruncate(sanitize(text).replace(/\s*\n\s*/g, ' '), maxPx)
 }
 
-/** Fit to at most `maxLines` lines of `maxPx`, truncating the last line. */
+/**
+ * Fit to at most `maxLines` lines of `maxPx`, truncating the last line.
+ * Explicit line breaks are kept: each paragraph starts on its own line.
+ */
 export function fitLines(text: string, maxPx: number, maxLines: number): string {
   const clean = sanitize(text).trim()
   if (!clean) return ''
   if (measureTextWrap(clean, maxPx).lineCount <= maxLines) return clean
-  // Greedy word fill, then truncate whatever is left onto the final line.
-  const words = clean.split(/\s+/)
+  // Wrap each paragraph greedily, word by word, keeping the paragraph breaks.
   const lines: string[] = []
-  let cur = ''
-  for (let i = 0; i < words.length; i++) {
-    const next = cur ? `${cur} ${words[i]}` : words[i]
-    if (measureTextWrap(next, maxPx).lineCount === 1) {
-      cur = next
+  for (const para of clean.split('\n')) {
+    const words = para.trim().split(/\s+/).filter(Boolean)
+    if (!words.length) {
+      lines.push('')
       continue
     }
-    lines.push(cur)
-    cur = words[i]
-    if (lines.length === maxLines - 1) {
-      lines.push(pxTruncate(words.slice(i).join(' '), maxPx))
-      return lines.join('\n')
+    let cur = ''
+    for (const w of words) {
+      const next = cur ? `${cur} ${w}` : w
+      if (!cur || measureTextWrap(next, maxPx).lineCount === 1) cur = next
+      else {
+        lines.push(cur)
+        cur = w
+      }
     }
+    lines.push(cur)
   }
-  lines.push(cur)
-  return lines.slice(0, maxLines).join('\n')
+  if (lines.length <= maxLines) return lines.join('\n')
+  // Too long: keep the first lines and squeeze the rest into a truncated last line.
+  const kept = lines.slice(0, maxLines - 1)
+  kept.push(pxTruncate(lines.slice(maxLines - 1).join(' '), maxPx))
+  return kept.join('\n')
 }
 
 /** Lay out "left … right" on one line by padding with spaces (proportional font). */
