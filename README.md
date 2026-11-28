@@ -221,6 +221,20 @@ Details: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ---
 
+## Who would pay, and why it can be trusted
+
+- **Users:** professional interpreters in hospitals, courts, arbitration centres and conferences. In the UAE that work runs daily in Arabic and English, alongside Urdu, Hindi and others.
+- **Buyers:** interpreting agencies and the hospitals, courts and event organisers that employ interpreters. They care about accuracy, and a shared glossary per client or event is already how agencies prepare.
+- **Model:** a per-interpreter subscription for the glasses app. Institutional licences add shared, verified glossaries per department or client, and a self-hosted backend so recognition stays inside their network. The backend already runs on the customer's own machine by default.
+- **Why it can be trusted:**
+  - The deterministic glossary comes first, and every card says where it came from.
+  - AI output is labelled unverified, and Claude is asked to say "not known" rather than guess.
+  - No audio or transcript is stored.
+  - Every term the interpreter verifies after a session grows their own glossary.
+- **What we'd validate next:** a pilot with practising medical and court interpreters, measuring missed-term rates with and without the lens, and how often they glance at it.
+
+---
+
 ## What broke, and how we fixed it
 
 | Symptom | Cause | Fix |
