@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(ellipse 45% 40% at 55% 45%, rgba(60,250,68,0.09), rgba(7,9,10,0) 72%), #07090A; }
+    #un-honest { position: absolute; left: 192px; top: 96px; font-family: "IBM Plex Mono", monospace; font-size: 24px; letter-spacing: 0.16em; color: #9AA198; }
+    #un-lens { position: absolute; left: 520px; top: 160px; width: 1152px; height: 576px; border-radius: 26px; background: #000; overflow: hidden;
+      box-shadow: 0 0 0 2px rgba(60,250,68,0.38), 0 0 90px rgba(60,250,68,0.14), 0 40px 120px rgba(0,0,0,0.8); }
+    #un-lens img { position: absolute; left: 0; top: 0; width: 1152px; height: 576px; image-rendering: pixelated; background: #000; }
+    .un-quote { position: absolute; left: 520px; width: 1152px; top: 772px; font-family: "Inter", sans-serif; font-size: 30px; color: #9AA198; }
+    .un-quote em { font-style: normal; color: #F2C14E; border-bottom: 2px solid rgba(242,193,78,0.7); }
+    .un-quote small { font-size: 22px; color: #6F766D; margin-left: 12px; }
+    #un-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .un-line { fill: none; stroke: #E8EBE7; stroke-width: 2; }
+    .un-label { position: absolute; font-family: "Inter", sans-serif; font-size: 28px; line-height: 1.3; color: #E8EBE7; }
+    .un-label b { display: block; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 22px; letter-spacing: 0.18em; color: #3CFA44; margin-bottom: 4px; }
+    #un-lab-claude { left: 1150px; top: 50px; width: 600px; text-align: right; }
+    #un-lab-tag { left: 192px; top: 588px; width: 300px; }
+    #un-lab-not { left: 192px; top: 588px; width: 300px; }
+    #un-dim { position: absolute; inset: 0; background: rgba(7,9,10,0.82); }
+    .un-big { position: absolute; left: 0; right: 0; text-align: center; font-family: "Oswald", sans-serif; font-weight: 700; color: #E8EBE7; letter-spacing: 0.04em; }
+    #un-big1 { top: 330px; font-size: 128px; } #un-big2 { top: 500px; font-size: 128px; }
+    .un-big span { display: inline-block; margin: 0 0.12em; }
+    .un-big .g { color: #3CFA44; }
+  </style>
+  <div id="root" data-composition-id="unknown" data-width="1920" data-height="1080">
+    <div id="un-honest">REAL G2 LENS FRAMES · OFFICIAL EVEN HUB SIMULATOR</div>
+    <div id="un-lens">
+      <img id="un-f0" src="assets/lens/anticoag.png" alt="" />
+      <img id="un-f1" src="assets/lens/leve-pending.png" alt="" />
+      <img id="un-f2" src="assets/lens/leve-ai.png" alt="" />
+      <img id="un-f3" src="assets/lens/zentra-pending.png" alt="" />
+      <img id="un-f4" src="assets/lens/zentra-unknown.png" alt="" />
+    </div>
+    <div id="un-q1" class="un-quote">“…your neurologist also prescribed <em>levetiracetam</em> after the seizure.”</div>
+    <div id="un-q2" class="un-quote">“…she was started on <em>zentraxomab</em> last month.”<small>(an invented word)</small></div>
+    <svg id="un-svg" viewBox="0 0 1920 1080">
+      <path id="un-l-claude" class="un-line" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M1660,368 L1700,368 L1700,140"/>
+      <path id="un-l-tag" class="un-line" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M530,604 L496,626"/>
+      <path id="un-l-not" class="un-line" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" d="M530,604 L496,626"/>
+    </svg>
+    <div id="un-lab-claude" class="un-label"><b>CLAUDE SONNET 5.5</b>Only this one sentence is sent</div>
+    <div id="un-lab-tag" class="un-label"><b>ALWAYS LABELLED</b>Not in glossary · AI · unverified</div>
+    <div id="un-lab-not" class="un-label"><b>CLAUDE: NOT KNOWN</b>So the card says unrecognised</div>
+    <div id="un-dim" data-layout-allow-occlusion></div>
+    <div id="un-big1" class="un-big"><span>COURTCUE</span><span class="g">NEVER</span><span>INVENTS</span></div>
+    <div id="un-big2" class="un-big"><span>A</span><span>DEFINITION.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const swap = (sel, t) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+    const label = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, t);
+    const line = (sel, t) => tl.fromTo(sel, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, t);
+    // "When a term isn't in the glossary…"
+    tl.fromTo("#un-q1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.5);
+    swap("#un-f1", 1.0);
+    // "…Claude explains it in a few words, clearly marked unverified."
+    swap("#un-f2", 3.08);
+    line("#un-l-claude", 3.15); label("#un-lab-claude", 3.4);
+    line("#un-l-tag", 4.4); label("#un-lab-tag", 4.55);
+    // "And if even Claude isn't sure, the card simply says so."
+    tl.to(["#un-q1", "#un-l-claude", "#un-lab-claude", "#un-l-tag", "#un-lab-tag"], { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power2.in" }, 7.3);
+    tl.fromTo("#un-q2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 7.5);
+    swap("#un-f3", 7.6);
+    swap("#un-f4", 9.6);
+    line("#un-l-not", 9.7); label("#un-lab-not", 9.9);
+    // "COURTCUE never invents a definition."
+    tl.fromTo("#un-dim", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 10.9);
+    tl.fromTo("#un-big1 span", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.36, ease: "power2.out" }, 11.12);
+    tl.fromTo("#un-big2 span", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.14, ease: "power2.out" }, 12.3);
+    tl.to(["#un-big1", "#un-big2"], { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, 15.15);
+    window.__timelines["unknown"] = tl;
+  </script>
+</template>
