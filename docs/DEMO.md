@@ -30,10 +30,17 @@ node glasses/scripts/sim-check.mjs --seconds 85 --out demo-frames
 | 0:00–0:20 | Title card, then the phone companion with the medical sample | "Medical interpreters hear terms like *cholecystectomy* mid-sentence and can't look away to search. Missing one word can change the meaning of a consultation." |
 | 0:20–0:40 | Session card: Medical · EN → AR · 22-term glossary; the disclosure checkbox; Start | "Before the session the interpreter loads a glossary: Arabic equivalents, five-word definitions, pronunciations. Nothing listens until they start." |
 | 0:40–1:20 | Lens: ECG / myocardial infarction, anticoagulant, HbA1c, laparoscopic cholecystectomy | "One card at a time, the Arabic drawn on the lens. The G2 font has no Arabic, so we render it. Cards often arrive before the doctor finishes the sentence. The repeated *anticoagulant* stays quiet." |
-| 1:20–1:50 | Lens: `LEVETIRACETAM ? · UNRECOGNISED TERM · Possible medication (name pattern)` | "Not in the glossary. COURTCUE says so, gives its reason, and never invents a definition. With an API key, Claude explains it, clearly labelled *AI · unverified*." |
-| 1:50–2:15 | Voice: *"Court Cue, define last term"*, then *"Court Cue, save this term"*: detail view, then ★ and "SAVED FOR REVIEW". Then a long-press: `■ PAUSED · MIC OFF` | "Hands-free: a wake phrase, a temple tap or the ring. Pause really turns the microphone off." |
+| 1:20–1:50 | Lens: `LEVETIRACETAM ?`, "Looking up…" for about 3 s, then the Claude card: *Anticonvulsant drug for treating epileptic seizures* · ليفيتيراسيتام · `NOT IN GLOSSARY · AI · UNVERIFIED` | "Not in the glossary. Claude explains it in a few words, clearly labelled *AI, unverified*. If Claude isn't sure, the card says *Unrecognised term* instead. COURTCUE never invents a definition." |
+| 1:50–2:15 | Voice: *"Court Cue, define last term"*: the full explanation, with Claude's own caution first. Then *"Court Cue, save this term"*: ★ and "SAVED FOR REVIEW". Then a long-press: `■ PAUSED · MIC OFF` | "Hands-free: a wake phrase, a temple tap or the ring. Pause really turns the microphone off." |
 | 2:15–2:40 | Phone review: counts; levetiracetam with its snippet; type the verified definition and Arabic; *Add to my glossary* | "After the session, unknown terms become verified glossary entries, and the next session recognises them as *MY TERMS*." |
 | 2:40–3:00 | Lens close-up | "COURTCUE does not replace interpreters or translate conversations for them. It gives them terminology support at the exact moment they need it, without forcing them to look away." |
+
+## Checklist before recording
+
+- [ ] `backend/.env` has `ANTHROPIC_API_KEY` and `COURTCUE_CLAUDE_MODEL=claude-sonnet-5-5`, and `http://127.0.0.1:8787/api/health` shows `"ai": {"available": true}`.
+- [ ] Old test sessions removed: *Privacy & settings → Delete all session data* (glossaries stay).
+- [ ] The simulator URL uses `127.0.0.1:5191`, COURTCUE's dedicated dev port.
+- [ ] Windows notifications muted; the simulator window sized so the lens is large.
 
 ## Variants
 
