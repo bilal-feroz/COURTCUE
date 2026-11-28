@@ -68,7 +68,8 @@ Lookup order for a term: **session glossary → interpreter's reusable "My verif
 ## AI fallback (`backend/courtcue/ai`)
 
 `TermExplainer` is a protocol; `ClaudeExplainer` implements it with the Anthropic Python SDK:
-- **Model:** `claude-opus-5-5` by default (`COURTCUE_CLAUDE_MODEL`), `effort: low`.
+- **Model:** `claude-sonnet-5-5` by default (`COURTCUE_CLAUDE_MODEL`), `effort: low`, adaptive thinking. `COURTCUE_CLAUDE_THINKING=off` sends Sonnet 5.5's `between_tools` mode; we measured no latency gain for these short lookups, so it is off by default.
+- **Lens fit:** the prompt asks for a single target-language equivalent of at most four words, and the code keeps only the first rendering if alternatives slip through. Alternatives belong in `detail`.
 - **Output:** forced into a JSON schema (`known`, `term`, `definition` ≤8 words, `detail`, `target_equivalent`, `pronunciation`, `confidence`, `caution`).
 - **Fallbacks:** server-side refusal fallbacks are enabled, with automatic retry without them if the platform rejects the parameter.
 - **Failures:** timeouts, rate limits, connection errors and refusals all degrade to `UNRECOGNISED TERM`, never to a guess.
