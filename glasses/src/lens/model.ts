@@ -157,7 +157,8 @@ function tagText(cue: Cue): string {
     parts.push('UNVERIFIED')
   }
   if (cue.expansion) parts.push(cue.expansion)
-  else if (cue.uncertain && cue.why_uncertain && cue.kind !== 'unknown') parts.push(cue.why_uncertain)
+  // The AI label already says "not from your glossary"; don't repeat it.
+  else if (cue.uncertain && cue.why_uncertain && cue.kind !== 'unknown' && cue.kind !== 'ai') parts.push(cue.why_uncertain)
   return oneLine(parts.join(' · '), INNER)
 }
 
@@ -258,7 +259,9 @@ function detailBody(cue: Cue, view: DetailView, targetLang: string): string {
 
 function detailPage(s: AppState, cue: Cue, view: DetailView): LensPage {
   const { imageText } = splitScripts(cue)
-  const showImage = imageText && (view === 'translate' || view === 'define')
+  // The equivalent is drawn big in the translate view; the define view keeps
+  // all its height for the explanation (the live card already shows the Arabic).
+  const showImage = Boolean(imageText) && view === 'translate'
   const label = view.toUpperCase()
   return {
     key: 'detail',
@@ -268,7 +271,8 @@ function detailPage(s: AppState, cue: Cue, view: DetailView): LensPage {
       frameBox(),
       ...statusBoxes(s),
       { kind: 'text', id: 0, name: 'term', x: 14, y: 42, w: 548, h: 34, z: 0, pad: 2, bright: 4, content: termText(cue) },
-      { kind: 'image', id: 0, name: 'equiv', x: 276, y: 78, w: 288, h: 64, z: 0, tile: showImage ? { text: imageText, opts: view === 'translate' ? EQUIV_TILE_BIG : EQUIV_TILE } : null },
+      // Tile size must equal the container size, or the SDK crops the image to fit.
+      { kind: 'image', id: 0, name: 'equiv', x: 276, y: 78, w: EQUIV_TILE_BIG.width, h: EQUIV_TILE_BIG.height, z: 0, tile: showImage ? { text: imageText, opts: EQUIV_TILE_BIG } : null },
       { kind: 'text', id: 0, name: 'body', x: 14, y: showImage ? 144 : 80, w: 548, h: showImage ? 64 : 128, z: 0, pad: 2, bright: 3, content: fitLines(detailBody(cue, view, s.session?.target_lang ?? 'ar'), INNER - 8, showImage ? 2 : 4) },
       { kind: 'text', id: 0, name: 'tag', x: 14, y: 210, w: 548, h: 32, z: 0, pad: 2, bright: 2, content: oneLine(`${label} · ${tagText(cue)}`, INNER) },
       hintBox(s, 'TAP back   ▲▼ define / translate / pronounce'),
