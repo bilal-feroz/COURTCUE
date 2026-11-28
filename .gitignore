@@ -32,3 +32,12 @@ Thumbs.db
 
 # Glasses packing output
 glasses/build/
+
+# Demo video build artifacts (the source composition is tracked)
+brag-output/render.log
+brag-output/vo/*.raw.wav
+brag-output/vo/check.*
+brag-output/composition/.hyperframes/
+brag-output/composition/.waveform-cache/
+brag-output/composition/renders/
+brag-output/*.poster.mp4
