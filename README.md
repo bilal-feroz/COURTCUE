@@ -12,7 +12,7 @@ An interpreter in a hospital, courtroom or conference booth hears *"…the surge
 | **Who it's for** | Medical, legal and conference interpreters; first language pair English → Arabic (UAE), architecture language-pair agnostic |
 | **Runs on** | Even Hub plugin (Vite + TypeScript, Even Hub SDK 0.0.16) + Python FastAPI backend |
 | **Verified in** | Official Even Hub simulator 0.9.5 (no G2 hardware was available to us; see [Honesty](#what-is-real-and-what-is-simulated)) |
-| **Demo video** | [3-minute film](brag-output/brag.mp4) ([poster](brag-output/brag.jpg)); lens shots are real simulator frames, the narration is synthetic (Kokoro TTS) |
+| **Demo video** | [Watch on YouTube](https://www.youtube.com/watch?v=g7RPTCIwc5E) (2:57) · [MP4 in repo](brag-output/brag.mp4); lens shots are real simulator frames, voices are synthetic (Kokoro TTS) |
 
 ---
 
