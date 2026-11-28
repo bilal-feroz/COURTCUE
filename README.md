@@ -12,7 +12,7 @@ An interpreter in a hospital, courtroom or conference booth hears *"…the surge
 | **Who it's for** | Medical, legal and conference interpreters; first language pair English → Arabic (UAE), architecture language-pair agnostic |
 | **Runs on** | Even Hub plugin (Vite + TypeScript, Even Hub SDK 0.0.16) + Python FastAPI backend |
 | **Verified in** | Official Even Hub simulator 0.9.5 (no G2 hardware was available to us; see [Honesty](#what-is-real-and-what-is-simulated)) |
-| **Demo video** | *link added at submission* |
+| **Demo video** | [3-minute film](brag-output/brag.mp4) ([poster](brag-output/brag.jpg)); lens shots are real simulator frames, the narration is synthetic (Kokoro TTS) |
 
 ---
 
@@ -266,6 +266,7 @@ Details: [docs/PRIVACY.md](docs/PRIVACY.md).
 backend/   FastAPI app, terminology engine, STT + AI providers, sample glossaries, tests, scripts
 glasses/   Even Hub plugin: lens renderer, input, mic, live socket, phone/desktop companion
 docs/      architecture, privacy, demo script, submission text, simulator screenshots
+brag-output/  the demo film as code (HyperFrames): plan, voiceover, timing tools, 12 scenes, render
 ```
 
 ## Built during the hackathon
@@ -273,5 +274,6 @@ docs/      architecture, privacy, demo script, submission text, simulator screen
 All code in this repository was written during Heads Up (23–29 Nov 2026); nothing existed before. Third-party pieces are libraries only:
 - Backend: FastAPI, SQLAlchemy, faster-whisper (with the OpenAI Whisper models), Anthropic Python SDK, websockets, numpy.
 - Glasses: Even Hub SDK, `@evenrealities/pretext`, Vite, Noto Sans Arabic via `@fontsource` (SIL OFL).
+- Demo film: HyperFrames (HTML rendered to video), Kokoro text-to-speech on device, faster-whisper for word timing, sound effects from the HyperFrames bundled library. No music.
 
 We also read other teams' public hackathon repositories for platform lessons (no code copied). They include serialising bridge calls with timeouts (Warden), resolving CLICK_EVENT=0 inside each envelope (pulsehud), dropping tap-then-hold menu gestures (Onhand), queueing audio while the socket connects (Onhand), container ID ordering (Warden), and failing simulator runs on missing glyphs (pulsehud).
