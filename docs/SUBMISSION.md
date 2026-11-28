@@ -37,11 +37,18 @@ Read: one card, a few words, provenance always visible. Write: save, define, tra
 - AI output is always labelled unverified.
 - Sample Arabic equivalents are marked unverified, not official translations.
 
+## Business potential
+
+Interpreting agencies, hospitals, courts and event organisers already prepare per-client glossaries; COURTCUE puts them on the lens.
+- **Model:** a per-interpreter subscription, plus institutional licences with shared verified glossaries and a self-hosted backend, so audio stays on the customer's network.
+- **Next step:** a pilot with practising medical and court interpreters, measuring missed-term rates with and without the lens.
+
 ## Status
 
 Verified in the official Even Hub simulator:
 - lens, input and the real microphone path;
 - recorded-audio demos through real recognition: 28/29 glossary terms cued;
+- live Claude Sonnet 5.5 explanations shown on the lens; an invented drug name correctly came back as "not known";
 - 76 automated backend tests.
 
 Not yet run on G2 hardware.
