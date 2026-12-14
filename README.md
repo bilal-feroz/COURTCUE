@@ -2,7 +2,7 @@
 
 **Real-time terminoology cues for professional interpreters, on Even Realities G2.**
 
-An interpreter in a hospital, courtroom or conference booth hears *"…the surgeons recommend a laparoscopic cholecystectomy"* and has a second to get it right. COURTCUE listens through the G2 microphone, recognises specialised terms against the session glossary, and puts one glanceable card on the lens: the term, its Arabic equivalent and a five-word definition. No transcript, no translation, no phone.
+An interpreter in a hospital, courtroom or conference booth hears *"…the surgeons recommend a laparoscopic cholecystectomy"* and has a second to get it right. COURTCUE listens through the G2 microphone, recognises specialised terms against the session glossary, and puts one glanceable card on the lens: the term, its Arabic equivalent and a five-word definition. No transcript, no translation, no phone......
 
 ![Glossary cue on the G2 (Even Hub simulator)](docs/screens/03-glossary-cue-cholecystectomy.png)
 
